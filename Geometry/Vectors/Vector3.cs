@@ -7,7 +7,7 @@ namespace Zion.Geometry
 {
     [Serializable]
     [StructLayout(LayoutKind.Sequential)]
-    public struct Vector3 : IBinarySerializable<Vector3>, IEquatable<Vector3>, IEqualityComparer<Vector3>, IRandomizable<Vector3>
+    public struct Vector3 : IBinarySerializable<Vector3>, IEquatable<Vector3>, IEqualityComparer<Vector3>
     {
         #region Constants
         public static readonly Vector3 Zero    = new(0f);
@@ -345,18 +345,6 @@ namespace Zion.Geometry
                 Reader.ReadSingle(),
                 Reader.ReadSingle(),
                 Reader.ReadSingle()
-            );
-        }
-        #endregion
-
-        #region IRandomizable
-        public static Vector3 GetRandom(Random Random, Vector3 Min, Vector3 Max)
-        {
-            return new Vector3
-            (
-                Random.NextFloat(Min.X, Max.X),
-                Random.NextFloat(Min.Y, Max.Y),
-                Random.NextFloat(Min.Z, Max.Z)
             );
         }
         #endregion

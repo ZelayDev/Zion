@@ -351,8 +351,8 @@ namespace Zion.MathExpressions
 
             if (UseUnicodeChars)
             {
-                DivisibleString = Text.ConvertAll(DivisibleString, SpecialChars.ToDegreeDigit);
-                DividerString = Text.ConvertAll(DividerString, SpecialChars.ToIndexDigit);
+                DivisibleString = DivisibleString.ConvertAll(static Char => Char.ToDegreeDigit());
+                DividerString   = DividerString.ConvertAll(static Char => Char.ToIndexDigit());
             }
 
             return CeilString == "0"

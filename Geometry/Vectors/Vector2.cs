@@ -1,13 +1,14 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
+using Zion.ADF;
 using Zion.Serialization;
 
 namespace Zion.Geometry
 {
     [Serializable]
     [StructLayout(LayoutKind.Sequential)]
-    public struct Vector2 : IBinarySerializable<Vector2>, IEquatable<Vector2>, IEqualityComparer<Vector2>, ISerializable, IRandomizable<Vector2>
+    public struct Vector2 : IBinarySerializable<Vector2>, IEquatable<Vector2>, IEqualityComparer<Vector2>, ISerializable
     {
         #region Constans
         public static readonly Vector2 Zero   = new(0f, 0f);
@@ -303,13 +304,6 @@ namespace Zion.Geometry
                 Reader.ReadSingle(),
                 Reader.ReadSingle()
             );
-        }
-        #endregion
-
-        #region IRandomizable
-        public static Vector2 GetRandom(Random Random, Vector2 Min, Vector2 Max)
-        {
-            return new Vector2(Random.NextFloat(Min.X, Max.X), Random.NextFloat(Min.Y, Max.Y));
         }
         #endregion
 

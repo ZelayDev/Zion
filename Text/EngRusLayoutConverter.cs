@@ -1,24 +1,29 @@
 ﻿namespace Zion
 {
-    public static class KeyboardTranslater
+    public static class EngRusLayoutConverter
     {
-        private static readonly HashSet<char>          UniversalChar;
         private static readonly Dictionary<char, char> RusEngLayout;
         private static readonly Dictionary<char, char> EngRusLayout;
 
-        static KeyboardTranslater()
+        static EngRusLayoutConverter()
         {
-            UniversalChar = new HashSet<char>
-            {
-                ' ', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '!', '%', '*', '(', ')', '_', '+', '-', '=', '\\'
-            };
             EngRusLayout = new Dictionary<char, char>
             {
+                { ' ', ' ' }, { '1', '1' }, { '2', '2' }, { '3', '3' }, { '4', '4' }, { '5', '5' }, { '6', '6' },
+                { '7', '7' }, { '8', '8' }, { '9', '9' }, { '0', '0' }, { '!', '!' }, { '%', '%' }, { '*', '*' },
+                { '(', '(' }, { ')', ')' }, { '_', '_' }, { '+', '+' }, { '-', '-' }, { '=', '=' }, { '\\', '\\' },
+
                 { 'q', 'й' }, { 'w', 'ц' }, { 'e', 'у' }, { 'r', 'к' }, { 't', 'е' }, { 'y', 'н' }, { 'u', 'г' },
                 { 'i', 'ш' }, { 'o', 'щ' }, { 'p', 'з' },
                 { 'a', 'ф' }, { 's', 'ы' }, { 'd', 'в' }, { 'f', 'а' }, { 'g', 'п' }, { 'h', 'р' }, { 'j', 'о' },
                 { 'k', 'л' }, { 'l', 'д' },
                 { 'z', 'я' }, { 'x', 'ч' }, { 'c', 'с' }, { 'v', 'м' }, { 'b', 'и' }, { 'n', 'т' }, { 'm', 'ь' },
+                
+                { 'Q', 'Й' }, { 'W', 'Ц' }, { 'E', 'У' }, { 'R', 'К' }, { 'T', 'Е' }, { 'Y', 'Н' }, { 'U', 'Г' },
+                { 'I', 'Ш' }, { 'O', 'Щ' }, { 'P', 'З' },
+                { 'A', 'Ф' }, { 'S', 'Ы' }, { 'D', 'В' }, { 'F', 'А' }, { 'G', 'П' }, { 'H', 'Р' }, { 'J', 'О' },
+                { 'K', 'Л' }, { 'L', 'Д' },
+                { 'Z', 'Я' }, { 'X', 'Ч' }, { 'C', 'С' }, { 'V', 'М' }, { 'B', 'И' }, { 'N', 'Т' }, { 'M', 'Ь' },
 
                 { '@', '\"' }, { '#', '№' }, { '$', ';' }, { '^', ':' }, { '&', '?' },
                 { '`', 'ё' }, { '[', 'х' }, { ']', 'ъ' }, { ';', 'ж' }, { '\'', 'э' }, { ',', 'б' }, { '.', 'ю' },
@@ -62,7 +67,7 @@
                 Words[i] = TranslateWord(Words[i]);
             }
 
-            return String.Join(" ", Words);
+            return string.Join(" ", Words);
         }
 
         public static string[] Translate(string[] Lines)
@@ -76,7 +81,7 @@
 
         public static string TranslateWord(string Word)
         {
-            if (String.IsNullOrWhiteSpace(Word))
+            if (string.IsNullOrWhiteSpace(Word))
             {
                 return Word;
             }
@@ -96,14 +101,14 @@
         }
 
 
-        public static char ToEnglish(char String)
+        public static char ToEnglish(char Char)
         {
-            return String.IsEnglish() ? String : Translate(String, RusEngLayout);
+            return RusEngLayout.GetValueOrDefault(Char, Char);
         }
 
-        public static char ToRussian(char String)
+        public static char ToRussian(char Char)
         {
-            return String.IsRussian() ? String : Translate(String, EngRusLayout);
+            return EngRusLayout.GetValueOrDefault(Char, Char);
         }
 
         public static char Translate(char String)
@@ -122,22 +127,6 @@
         {
             int CharIndex = Char;
             return 1040 <= CharIndex && CharIndex <= 1103;
-        }
-
-
-        private static char Translate(char Char, Dictionary<char, char> Dictionary)
-        {
-            var IsUpper = Char.IsUpper(Char);
-            var LowerChar = Char.ToLower(Char);
-
-            return !UniversalChar.Contains(Char) && IsLetter(Char) && Dictionary.TryGetValue(Char, out var Value)
-                ? IsUpper ? Char.ToUpper(Value) : Value
-                : Char;
-        }
-
-        private static bool IsLetter(char Input)
-        {
-            return Input.IsRussian() || Input.IsEnglish();
         }
     }
 }
