@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using Zion.Diagnostics;
 
 namespace Zion.ADF
 {
@@ -10,6 +11,8 @@ namespace Zion.ADF
 
         public Parameter(uint NameId, uint FormatId)
         {
+            Trace.Point();
+            
             if (NameId == 0u)
             {
                 throw new ArgumentNullException(nameof(NameId), "Null StringId");

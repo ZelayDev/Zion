@@ -1,6 +1,4 @@
-﻿using System.Diagnostics;
-using System.Runtime.CompilerServices;
-using Trace = Zion.Diagnostics.Trace;
+﻿using Zion.Diagnostics;
 
 namespace Zion.ADF
 {
@@ -16,10 +14,13 @@ namespace Zion.ADF
         #region Constructors
         public ADFWriter(Stream Stream, ADFWritingOptions? Options = null) : base(new ADFWritingContext(Options))
         {
+            Trace.Enter(Stream.GetType(), Options);
+            
             if (!Stream.NotNull().CanWrite)
             {
                 throw new InvalidOperationException("Stream can not write");
             }
+            
             BaseStream = Stream;
             Writer = new BinaryWriter(Stream);
         }
@@ -28,6 +29,8 @@ namespace Zion.ADF
         #region PublicMethods
         public void Flush()
         {
+            Trace.Point();
+            
             WriteHeader();
             WritePage();
         }
@@ -36,13 +39,17 @@ namespace Zion.ADF
         #region OverrideMethods
         protected override StreamGroup GetWriteTarget(string Name, in uint NameId, in uint FormatId)
         {
+            Trace.Point();
+
             return DataRegistry.Contains(NameId)
                 ? throw new ADFRepeatedNameException(Name)
                 : base.GetWriteTarget(Name, in NameId, in FormatId);
         }
 
-        protected override void OnWrited(string Name, in uint NameId, in uint FormatId)
+        protected override void OnWritten(string Name, in uint NameId, in uint FormatId)
         {
+            Trace.Point();
+
             var Definition = new DataDefinition
             (
                 FormatId,
@@ -61,6 +68,8 @@ namespace Zion.ADF
 
         protected override void OnDisposed()
         {
+            Trace.Point();
+
             Flush();
             Writer.Write(false);
         }
@@ -69,6 +78,8 @@ namespace Zion.ADF
         #region PrivateMethods
         private void WriteHeader()
         {
+            Trace.Point();
+            
             var Options = this.Options;
 
             if (!Options.WriteHeader || Context.CurrentPage != 0)
@@ -87,6 +98,8 @@ namespace Zion.ADF
 
         private void WritePage()
         {
+            Trace.Point();
+            
             Writer.Write(true);
 
             WriteRegistries();
@@ -103,6 +116,8 @@ namespace Zion.ADF
 
         private void WriteRegistries()
         {
+            Trace.Point();
+
             var Context = this.Context;
 
             foreach (var Info in Registries)

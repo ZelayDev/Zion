@@ -137,7 +137,7 @@ namespace Zion.ADF
             var Target = GetWriteTarget(Name, in NameId, in FormatId);
 
             Strategy.Write(Context, Target, Value);
-            OnWrited(Name, in NameId, in FormatId);
+            OnWritten(Name, in NameId, in FormatId);
         }
     }
 }

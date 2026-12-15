@@ -23,7 +23,7 @@
             return base.GetWriteTarget(Name, in NameId, in FormatId);
         }
 
-        protected override void OnWrited(string Name, in uint NameId, in uint FormatId)
+        protected override void OnWritten(string Name, in uint NameId, in uint FormatId)
         {
             Parameters.Add(new Parameter(NameId, FormatId));
         }

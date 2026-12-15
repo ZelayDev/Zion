@@ -54,7 +54,7 @@
             return PostponedGroup;
         }
 
-        protected override void OnWrited(string Name, in uint NameId, in uint FormatId)
+        protected override void OnWritten(string Name, in uint NameId, in uint FormatId)
         {
             var PostponedItems = this.PostponedItems;
             int Count = Format.ParametersCount;

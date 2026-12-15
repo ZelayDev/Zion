@@ -1,6 +1,7 @@
 ﻿using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Zion.Diagnostics;
 using Zion.Geometry;
 using Vector2 = Zion.Geometry.Vector2;
 using Vector3 = Zion.Geometry.Vector3;
@@ -82,7 +83,7 @@ namespace Zion.ADF
             }
 
             var Registry = Context.Registries.StringRegistry;
-            var Stream = GetSubStream(Context, Target, Span.Length, Span.Length * 4);
+            var Stream   = GetSubStream(Context, Target, Span.Length, Span.Length * 4);
 
             if (Context.Compression)
             {
@@ -170,21 +171,21 @@ namespace Zion.ADF
             {
                 return;
             }
-            
-            var Link = Reference.CreateNewReference(Target.ChildsLength);
-            var BaseStream = Context.Arena.GetStream(64);
+
+            var Link        = Reference.CreateNewReference(Target.ChildsLength);
+            var BaseStream  = Context.Arena.GetStream(64);
             var StreamGroup = new StreamGroup(BaseStream);
-            
+
             BaseStream.Write(Span.Length);
 
-            var Entry = Context.WriteStrategies.GetEntry<T>(Context, typeof(T));
+            var Entry    = Context.WriteStrategies.GetEntry<T>(Context, typeof(T));
             var Strategy = Entry.Strategy;
 
             foreach (var Value in Span)
             {
-                Strategy.Write(Context, StreamGroup, Value);   
+                Strategy.Write(Context, StreamGroup, Value);
             }
-            
+
             Target.BaseStream.WriteCompressed(Context, Link);
             Target.Add(StreamGroup);
         }
@@ -394,6 +395,8 @@ namespace Zion.ADF
 
         public static void Write<T>(ADFWritingContext Context, StreamGroup Target, object? Collection, ReadOnlySpan<T> Span, StreamWriteAction<T> WriteAction)
         {
+            Trace.Point(Collection);
+            
             if (TryWriteReference(Context, Target, Collection))
             {
                 return;
@@ -406,9 +409,13 @@ namespace Zion.ADF
 
         public static bool TryWriteReference(ADFWritingContext Context, StreamGroup Target, object? Collection)
         {
+            Trace.Point(Collection);
+            
             if (Collection is not null
                 && Context.Registries.References.TryGetReference(Collection, out var Reference))
             {
+                Trace.Write("True");
+                
                 Target.BaseStream.WriteCompressed(Context, Reference.Id);
                 return true;
             }
@@ -417,7 +424,7 @@ namespace Zion.ADF
 
         public static ArenaStream GetSubStream(ADFWritingContext Context, StreamGroup Target, int SpanLength, int Capacity)
         {
-            var Link = Reference.CreateNewReference(Target.ChildsLength);
+            var Link   = Reference.CreateNewReference(Target.ChildsLength);
             var Stream = Context.Arena.GetStream(Capacity + 4);
 
             Target.BaseStream.WriteCompressed(Context, Link);
@@ -525,7 +532,7 @@ namespace Zion.ADF
                 Span,
                 (Target, Source) =>
                 {
-                    var Writer = new VarIntWriter(Stream, Target);
+                    var Writer   = new VarIntWriter(Stream, Target);
                     var Previous = 0u;
 
                     foreach (var Value in Source)
@@ -550,7 +557,7 @@ namespace Zion.ADF
                 Span,
                 (Target, Source) =>
                 {
-                    var Writer = new VarIntWriter(Stream, Target);
+                    var Writer   = new VarIntWriter(Stream, Target);
                     var Previous = 0L;
 
                     foreach (var Value in Source)
@@ -575,20 +582,20 @@ namespace Zion.ADF
                 Span,
                 (Target, Source) =>
                 {
-                    var Writer = new VarIntWriter(Stream, Target);
-                    Span<int> Bits = stackalloc int[4];
+                    var       Writer = new VarIntWriter(Stream, Target);
+                    Span<int> Bits   = stackalloc int[4];
 
                     foreach (var Value in Source)
                     {
-                        Decimal.GetBits(Value, Bits);
+                        decimal.GetBits(Value, Bits);
 
-                        var Lo = unchecked((uint)Bits[0]);
-                        var Mid = unchecked((uint)Bits[1]);
-                        var Hi = unchecked((uint)Bits[2]);
+                        var Lo    = unchecked((uint)Bits[0]);
+                        var Mid   = unchecked((uint)Bits[1]);
+                        var Hi    = unchecked((uint)Bits[2]);
                         var Flags = unchecked((uint)Bits[3]);
 
-                        var Sign = (Flags & 0x80000000u) != 0;
-                        var Scale = (byte)((Flags >> 16) & 0xFF);
+                        var Sign      = (Flags & 0x80000000u) != 0;
+                        var Scale     = (byte)((Flags >> 16) & 0xFF);
                         var SignScale = (byte)((Sign ? 0x80 : 0) | (Scale & 0x7F));
 
                         Writer.WriteByte(SignScale);
@@ -622,11 +629,11 @@ namespace Zion.ADF
                 Chunks.MoveNext();
                 Current = Chunks.Current;
 
-                Index = 0;
+                Index   = 0;
                 Written = 0;
             }
 
-            
+
             public void WriteByte(byte Value)
             {
                 EnsureSpace(1);
@@ -663,18 +670,18 @@ namespace Zion.ADF
                 }
                 WriteByte((byte)Value);
             }
-            
-            
+
+
             private void EnsureSpace(int Size)
             {
                 while (Index + Size > Current.Length)
                 {
                     Current = Chunks.Current;
-                    Index = 0;
+                    Index   = 0;
                 }
             }
 
-            
+
             public void Complete()
             {
                 Stream.TrimExcess(Written);

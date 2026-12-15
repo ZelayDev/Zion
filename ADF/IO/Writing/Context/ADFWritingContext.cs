@@ -1,4 +1,6 @@
-﻿namespace Zion.ADF
+﻿using Zion.Diagnostics;
+
+namespace Zion.ADF
 {
     internal sealed class ADFWritingContext
     {
@@ -14,6 +16,8 @@
 
         public ADFWritingContext(ADFWritingOptions? WritingOptions)
         {
+            Trace.Point(WritingOptions);
+            
             Options = WritingOptions ?? ADFWritingOptions.Default;
             Compression = Options.Compression;
             Arena           = new(GetArenaCapacity(Options.MinPageSize));

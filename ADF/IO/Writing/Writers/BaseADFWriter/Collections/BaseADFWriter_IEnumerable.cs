@@ -330,7 +330,7 @@ namespace Zion.ADF
             Stream.SetPosition(Position);
             Target.Add(Stream);
 
-            OnWrited(Name, in NameId, ADFPrimitives.String | ADFPrimitives.Sequence);
+            OnWritten(Name, in NameId, ADFPrimitives.String | ADFPrimitives.Sequence);
         }
 
         public void Write(string Name, IEnumerator<Half> Enumerator)
@@ -408,7 +408,7 @@ namespace Zion.ADF
             Stream.SetPosition(Position);
             Target.Add(new StreamGroup(Stream) { DataStream });
 
-            OnWrited(Name, in NameId, ADFPrimitives.BigInteger | ADFPrimitives.Sequence);
+            OnWritten(Name, in NameId, ADFPrimitives.BigInteger | ADFPrimitives.Sequence);
         }
 
         public void Write(string Name, IEnumerator<RGBColor> Enumerator)
@@ -520,7 +520,7 @@ namespace Zion.ADF
             BaseStream.SetPosition(Position);
             Target.Add(StreamGroup);
 
-            OnWrited(Name, in NameId, in FormatId);
+            OnWritten(Name, in NameId, in FormatId);
         }
 
 
@@ -533,7 +533,7 @@ namespace Zion.ADF
 
             WriteContext.Write(Context, Target);
 
-            OnWrited(WriteContext.Name, in NameId, in WriteContext.FormatId);
+            OnWritten(WriteContext.Name, in NameId, in WriteContext.FormatId);
         }
     }
 }

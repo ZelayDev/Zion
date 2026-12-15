@@ -8,32 +8,31 @@ namespace Zion.ADF
         #region Info
         private static readonly PrimitiveInfo[] PrimitivesInfo =
         [
-            new(typeof(bool),       sizeof(bool)    ),
-            new(typeof(byte),       sizeof(byte)    ),
-            new(typeof(sbyte),      sizeof(sbyte)   ),
-            new(typeof(short),      sizeof(short)   ),
-            new(typeof(int),        sizeof(int)     ),
-            new(typeof(long),       sizeof(long)    ),
-            new(typeof(ushort),     sizeof(ushort)  ),
-            new(typeof(uint),       sizeof(uint)    ),
-            new(typeof(ulong),      sizeof(ulong)   ),
-            new(typeof(char),       sizeof(char)    ),
-            new(typeof(float),      sizeof(float)   ),
-            new(typeof(double),     sizeof(double)  ),
-            new(typeof(decimal),    sizeof(decimal) ),
-            new(typeof(string),     4               ),
-            new(typeof(Half),       2               ),
-            new(typeof(Index),      4               ),
-            new(typeof(Range),      8               ),
-            new(typeof(BigInteger), 8               ),
-            new(typeof(RGBColor),   3               ),
-            new(typeof(RGBAColor),  4               ),
-            new(typeof(Vector2),    8               ),
-            new(typeof(Vector2Int), 8               ),
-            new(typeof(Vector3),    12              ),
-            new(typeof(Vector3Int), 12              )
+            new(typeof(bool), sizeof(bool)),
+            new(typeof(byte), sizeof(byte)),
+            new(typeof(sbyte), sizeof(sbyte)),
+            new(typeof(short), sizeof(short)),
+            new(typeof(int), sizeof(int)),
+            new(typeof(long), sizeof(long)),
+            new(typeof(ushort), sizeof(ushort)),
+            new(typeof(uint), sizeof(uint)),
+            new(typeof(ulong), sizeof(ulong)),
+            new(typeof(char), sizeof(char)),
+            new(typeof(float), sizeof(float)),
+            new(typeof(double), sizeof(double)),
+            new(typeof(decimal), sizeof(decimal)),
+            new(typeof(string), 4),
+            new(typeof(Half), 2),
+            new(typeof(Index), 4),
+            new(typeof(Range), 8),
+            new(typeof(BigInteger), 8),
+            new(typeof(RGBColor), 3),
+            new(typeof(RGBAColor), 4),
+            new(typeof(Vector2), 8),
+            new(typeof(Vector2Int), 8),
+            new(typeof(Vector3), 12),
+            new(typeof(Vector3Int), 12)
         ];
-
         #endregion
 
         #region Constants
@@ -45,12 +44,12 @@ namespace Zion.ADF
         public const uint Byte    = 1;
         public const uint SByte   = 2;
 
-        public const uint Int16   = 3;
-        public const uint Int32   = 4;
-        public const uint Int64   = 5;
-        public const uint UInt16  = 6;
-        public const uint UInt32  = 7;
-        public const uint UInt64  = 8;
+        public const uint Int16  = 3;
+        public const uint Int32  = 4;
+        public const uint Int64  = 5;
+        public const uint UInt16 = 6;
+        public const uint UInt32 = 7;
+        public const uint UInt64 = 8;
 
         public const uint Char    = 9;
         public const uint Single  = 10;
@@ -74,7 +73,6 @@ namespace Zion.ADF
         public const uint RawString = 24;
 
         public const uint Object = 127;
-
         #endregion
 
         #region PublicMethods
@@ -102,15 +100,14 @@ namespace Zion.ADF
         public static void AddTo(Dictionary<Type, WriteEntry> Strategies)
         {
             var Primitives = GetPrimitivesInfo();
-            var Strategy = PrimitivesWriteStrategy.Instance;
+            var Strategy   = PrimitivesWriteStrategy.Instance;
 
-            for (int i = 0; i < Primitives.Length; i++)
+            for (var i = 0; i < Primitives.Length; i++)
             {
                 var Info = Primitives[i];
-                Strategies.Add(Info.Type, new((uint)i, Strategy));
+                Strategies.Add(Info.Type, new WriteEntry((uint)i, Strategy));
             }
         }
-
         #endregion
     }
 }

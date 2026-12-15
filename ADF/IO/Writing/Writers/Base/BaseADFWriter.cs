@@ -1,31 +1,31 @@
-﻿namespace Zion.ADF
+﻿using Zion.Diagnostics;
+
+namespace Zion.ADF
 {
     public abstract partial class BaseADFWriter : IDisposable
     {
         #region Data
         private protected readonly ADFWritingContext Context;
-        private protected readonly StreamGroup Data;
-
+        private protected readonly StreamGroup       Data;
         #endregion
 
         #region Properties
         protected ADFWritingOptions Options => Context.Options;
 
-        private protected WritableRegistries   Registries => Context.Registries;
-        private protected WriteStrategies WriteStrategies => Context.WriteStrategies;
+        private protected WritableRegistries Registries      => Context.Registries;
+        private protected WriteStrategies    WriteStrategies => Context.WriteStrategies;
 
-        private protected TypeAssociation TypeAssociation => Registries.TypeAssociation;
-        private protected ReferenceIdsRegistry References => Registries.References;
-        private protected DataRegistry       DataRegistry => Registries.DataRegistry;
-        private protected StringIdRegistry StringRegistry => Registries.StringRegistry;
-        private protected FormatRegistry   FormatRegistry => Registries.FormatRegistry;
+        private protected TypeAssociation      TypeAssociation => Registries.TypeAssociation;
+        private protected ReferenceIdsRegistry References      => Registries.References;
+        private protected DataRegistry         DataRegistry    => Registries.DataRegistry;
+        private protected StringIdRegistry     StringRegistry  => Registries.StringRegistry;
+        private protected FormatRegistry       FormatRegistry  => Registries.FormatRegistry;
 
         public bool IsDisposed { get; private set; }
 
         public long TotalLength => Data.Length;
 
         public int CurrentPosition => Data.BaseStream.Position;
-
         #endregion
 
         #region Constructors
@@ -33,23 +33,24 @@
 
         internal BaseADFWriter(BaseADFWriter Base, StreamGroup Target) : this(Base.Context, Target) { }
 
-        internal BaseADFWriter(ADFWritingContext Context) : this(Context, new(Context.Arena.GetStream(64))) { }
+        internal BaseADFWriter(ADFWritingContext Context) : this(Context, new StreamGroup(Context.Arena.GetStream(64))) { }
 
         internal BaseADFWriter(ADFWritingContext Context, StreamGroup Target)
         {
             this.Context = Context.NotNull();
-            this.Data = Target;
+            Data         = Target;
         }
-
         #endregion
 
         #region AbstractMethods
-        protected virtual StreamGroup GetWriteTarget(string Name, in uint NameId, in uint FormatId) => Data;
+        protected virtual StreamGroup GetWriteTarget(string Name, in uint NameId, in uint FormatId)
+        {
+            return Data;
+        }
 
-        protected virtual void OnWrited(string Name, in uint NameId, in uint FormatId) { }
+        protected virtual void OnWritten(string Name, in uint NameId, in uint FormatId) { }
 
         protected virtual void OnDisposed() { }
-
         #endregion
 
         #region PublicMethods
@@ -60,7 +61,6 @@
                 Stream.CopyTo(Destination);
             }
         }
-
         #endregion
 
         #region ProtectedMethods
@@ -76,6 +76,8 @@
 
         protected uint GetOrAddDeferred(Type Type)
         {
+            Trace.Point();
+            
             return TypeAssociation.GetOrAddDeferred(Type, FormatRegistry);
         }
 
@@ -86,12 +88,13 @@
                 throw new ObjectDisposedException(nameof(BaseADFWriter));
             }
         }
-
         #endregion
 
         #region Writing
         public void Write<T>(string Name, T? Value)
         {
+            Trace.Point(Name, Value);
+
             ThrowIfDisposed();
 
             var NameId = StringRegistry.GetOrAdd(Name.NotNull());
@@ -104,10 +107,10 @@
                 }
 
                 var NullFormatId = GetOrAddDeferred(typeof(T));
-                var NullTarget = GetWriteTarget(Name, in NameId, NullFormatId);
-                
+                var NullTarget   = GetWriteTarget(Name, in NameId, NullFormatId);
+
                 NullTarget.BaseStream.WriteCompressedZero(Context);
-                OnWrited(Name, in NameId, NullFormatId);
+                OnWritten(Name, in NameId, NullFormatId);
                 return;
             }
 
@@ -120,11 +123,13 @@
             var Target = GetWriteTarget(Name, in NameId, in FormatId);
 
             Strategy.Write(Context, Target, Value);
-            OnWrited(Name, in NameId, in FormatId);
+            OnWritten(Name, in NameId, in FormatId);
         }
 
         internal void WriteStrings(string Name, List<string> Strings)
         {
+            Trace.Point(Name, Strings);
+
             var Span = Strings.AsSpan();
 
             var NameId = StringRegistry.GetOrAdd(Name);
@@ -140,20 +145,20 @@
 
             Target.Add(Stream);
         }
-
         #endregion
 
         #region IDisposable
         public void Dispose()
         {
+            Trace.Point();
+            
             if (!IsDisposed)
             {
-                IsDisposed = true;
+                IsDisposed              =  true;
                 Context.CurrentPosition += Data.Length;
                 OnDisposed();
             }
         }
-
         #endregion
 
         #region PrivateMethods
@@ -179,7 +184,6 @@
 
             yield return Type;
         }
-
         #endregion
     }
 }

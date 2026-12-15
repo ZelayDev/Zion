@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Diagnostics;
 using System.Reflection;
 
@@ -150,10 +151,9 @@ namespace Zion.Diagnostics
             {
                 Text = "'" + Text + "'";
             }
-
-            if (Text.Contains('\n'))
+            else if (Value is IEnumerable Enumerable)
             {
-                Text = Text.Replace("\n", "\n│ ");
+                Text = $"[{String.Join(", ", Enumerable)}]";
             }
 
             return $"{TypeName}: {Text}";

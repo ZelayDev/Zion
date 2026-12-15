@@ -468,7 +468,7 @@ namespace Zion.ADF
 
             WriteAction(Context, Target, Collection, Span);
 
-            OnWrited(Name, in NameId, in FormatId);
+            OnWritten(Name, in NameId, in FormatId);
         }
     }
 }
