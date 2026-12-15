@@ -1,6 +1,6 @@
 ﻿using System.Collections;
-using Zion.Serialization;
 using Zion.Geometry;
+using Zion.Serialization;
 
 namespace Zion
 {
@@ -10,13 +10,11 @@ namespace Zion
         private readonly T[,] Data;
 
         public Vector2Int Size { get; }
-
         #endregion
 
         #region Properties
-        public int Width => Size.X;
+        public int Width  => Size.X;
         public int Height => Size.Y;
-
         #endregion
 
         #region Constructors
@@ -25,10 +23,12 @@ namespace Zion
             Data = new T[Side, Side];
             Size = new Vector2Int(Side);
         }
+
         public Matrix(int Side, T Value) : this(Side)
         {
             Fill(Value);
         }
+
         public Matrix(int Side, Func<T> GetValue) : this(Side)
         {
             Fill(GetValue);
@@ -39,10 +39,12 @@ namespace Zion
             Data = new T[Width, Height];
             Size = new Vector2Int(Width, Height);
         }
+
         public Matrix(int Width, int Height, T Value) : this(Width, Height)
         {
             Fill(Value);
         }
+
         public Matrix(int Width, int Height, Func<T> GetValue) : this(Width, Height)
         {
             Fill(GetValue);
@@ -50,18 +52,19 @@ namespace Zion
 
         public Matrix(Vector2Int Size)
         {
-            Data = new T[Size.X, Size.Y];
+            Data      = new T[Size.X, Size.Y];
             this.Size = Size;
         }
+
         public Matrix(Vector2Int Size, T Value) : this(Size)
         {
             Fill(Value);
         }
+
         public Matrix(Vector2Int Size, Func<T> GetValue) : this(Size)
         {
             Fill(GetValue);
         }
-
         #endregion
 
         #region Indexers
@@ -70,12 +73,12 @@ namespace Zion
             get => Data[X, Y];
             set => Data[X, Y] = value;
         }
+
         public T this[Vector2Int Position]
         {
             get => this[Position.X, Position.Y];
             set => this[Position.X, Position.Y] = value;
         }
-
         #endregion
 
         #region IMatrix
@@ -103,11 +106,11 @@ namespace Zion
 
         public Matrix<T> Clone()
         {
-            Matrix<T> Result = new Matrix<T>(Size);
+            var Result = new Matrix<T>(Size);
 
-            for (int X = 0; X < Size.X; X++)
+            for (var X = 0; X < Size.X; X++)
             {
-                for (int Y = 0; Y < Size.Y; Y++)
+                for (var Y = 0; Y < Size.Y; Y++)
                 {
                     Result[X, Y] = this[X, Y];
                 }
@@ -131,12 +134,12 @@ namespace Zion
                 return Clone();
             }
 
-            Vector2Int MatrixSize = End - Start;
-            Matrix<T> Result = new Matrix<T>(MatrixSize);
+            var MatrixSize = End - Start;
+            var Result     = new Matrix<T>(MatrixSize);
 
-            for (int X = 0; X < MatrixSize.X; X++)
+            for (var X = 0; X < MatrixSize.X; X++)
             {
-                for (int Y = 0; Y < MatrixSize.Y; Y++)
+                for (var Y = 0; Y < MatrixSize.Y; Y++)
                 {
                     Result[X, Y] = this[Start.X + X, Start.Y + Y];
                 }
@@ -147,13 +150,16 @@ namespace Zion
 
         public Matrix<T> Resize(Vector2Int NewSize)
         {
-            Matrix<T> Result = new Matrix<T>(NewSize);
+            var Result = new Matrix<T>(NewSize);
 
-            foreach (int X in ZEnumerable.Range(0, Math.Min(Width, NewSize.X)))
+            var MinX = Math.Min(Width, NewSize.X);
+            var MinY = Math.Min(Height, NewSize.Y);
+
+            for (var x = 0; x < MinX; x++)
             {
-                foreach (int Y in ZEnumerable.Range(0, Math.Min(Height, NewSize.Y)))
+                for (var y = 0; y < MinY; y++)
                 {
-                    Result[X, Y] = this[X, Y];
+                    Result[x, y] = this[x, y];
                 }
             }
 
@@ -163,9 +169,9 @@ namespace Zion
 
         public void Fill(T Value)
         {
-            for (int X = 0; X < Size.X; X++)
+            for (var X = 0; X < Size.X; X++)
             {
-                for (int Y = 0; Y < Size.Y; Y++)
+                for (var Y = 0; Y < Size.Y; Y++)
                 {
                     this[X, Y] = Value;
                 }
@@ -174,9 +180,9 @@ namespace Zion
 
         public void Fill(Func<T> Value)
         {
-            for (int X = 0; X < Size.X; X++)
+            for (var X = 0; X < Size.X; X++)
             {
-                for (int Y = 0; Y < Size.Y; Y++)
+                for (var Y = 0; Y < Size.Y; Y++)
                 {
                     this[X, Y] = Value();
                 }
@@ -185,9 +191,9 @@ namespace Zion
 
         public void Fill(Func<int, int, T> Value)
         {
-            for (int X = 0; X < Size.X; X++)
+            for (var X = 0; X < Size.X; X++)
             {
-                for (int Y = 0; Y < Size.Y; Y++)
+                for (var Y = 0; Y < Size.Y; Y++)
                 {
                     this[X, Y] = Value(X, Y);
                 }
@@ -196,9 +202,9 @@ namespace Zion
 
         public void FillChessPattern(T A, T B)
         {
-            for (int X = 0; X < Size.X; X++)
+            for (var X = 0; X < Size.X; X++)
             {
-                for (int Y = 0; Y < Size.Y; Y++)
+                for (var Y = 0; Y < Size.Y; Y++)
                 {
                     this[X, Y] = (X + Y).IsEven() ? A : B;
                 }
@@ -208,26 +214,26 @@ namespace Zion
 
         public void SetEdge(T Value)
         {
-            int Down = Size.Y - 1;
-            int Right = Size.X - 1;
+            var Down  = Size.Y - 1;
+            var Right = Size.X - 1;
 
-            for (int i = 0; i < Size.X; i++)
+            for (var i = 0; i < Size.X; i++)
             {
-                Data[i, 0] = Value;
+                Data[i, 0]    = Value;
                 Data[i, Down] = Value;
             }
-            for (int i = 1; i < Size.Y; i++)
+            for (var i = 1; i < Size.Y; i++)
             {
-                Data[0, i] = Value;
+                Data[0, i]     = Value;
                 Data[Right, i] = Value;
             }
         }
 
         public void ForEach(Action<T> Action)
         {
-            for (int X = 0; X < Size.X; X++)
+            for (var X = 0; X < Size.X; X++)
             {
-                for (int Y = 0; Y < Size.Y; Y++)
+                for (var Y = 0; Y < Size.Y; Y++)
                 {
                     Action(this[X, Y]);
                 }
@@ -236,11 +242,11 @@ namespace Zion
 
         public Matrix<I> Convert<I>(Converter<T, I> Converter)
         {
-            Matrix<I> Result = new Matrix<I>(Size);
+            var Result = new Matrix<I>(Size);
 
-            for (int X = 0; X < Size.X; X++)
+            for (var X = 0; X < Size.X; X++)
             {
-                for (int Y = 0; Y < Size.Y; Y++)
+                for (var Y = 0; Y < Size.Y; Y++)
                 {
                     Result[X, Y] = Converter(this[X, Y]);
                 }
@@ -248,14 +254,13 @@ namespace Zion
 
             return Result;
         }
-
         #endregion
 
         #region IBinarySerializable
         public void Write(BinaryWriter Writer, Action<T> Write)
         {
             Writer.Write(Size);
-            foreach (T Item in this)
+            foreach (var Item in this)
             {
                 Write(Item);
             }
@@ -269,23 +274,24 @@ namespace Zion
                 () => Read()
             );
         }
-
         #endregion
 
         #region IEnumerable
         public IEnumerator<T> GetEnumerator()
         {
-            for (int X = 0; X < Width; X++)
+            for (var X = 0; X < Width; X++)
             {
-                for (int Y = 0; Y < Height; Y++)
+                for (var Y = 0; Y < Height; Y++)
                 {
                     yield return this[X, Y];
                 }
             }
         }
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
         #endregion
     }
 }

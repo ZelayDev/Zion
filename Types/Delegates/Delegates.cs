@@ -1,6 +1,6 @@
 ﻿namespace Zion
 {
-    public delegate bool SafeConverter<TIn, TOut>(TIn Input, out TOut Output);
+    public delegate bool SafeConverter<in TIn, TOut>(TIn Input, out TOut Output);
     public delegate bool SafeParser<TOut>(string Input, out TOut Output);
     public delegate bool SafeGetter<TOut>(out TOut Output);
 

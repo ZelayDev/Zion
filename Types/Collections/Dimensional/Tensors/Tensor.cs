@@ -1,22 +1,20 @@
 ﻿using System.Collections;
-using Zion.Serialization;
 using Zion.Geometry;
+using Zion.Serialization;
 
 namespace Zion
 {
     public class Tensor<T> : IBinarySerializable<Tensor<T>, T>, IEnumerable<T>
     {
         #region Data
-        private readonly T[,,] Data;
-        public  readonly Vector3Int Size;
-
+        private readonly T[,,]      Data;
+        public readonly  Vector3Int Size;
         #endregion
 
         #region Properties
         public int Width  => Size.X;
         public int Height => Size.Y;
         public int Depth  => Size.Z;
-
         #endregion
 
         #region Constructors
@@ -28,10 +26,9 @@ namespace Zion
 
         public Tensor(Vector3Int Size)
         {
-            this.Data = new T[Size.X, Size.Y, Size.Z];
+            Data      = new T[Size.X, Size.Y, Size.Z];
             this.Size = Size;
         }
-
         #endregion
 
         #region Indexers
@@ -46,7 +43,6 @@ namespace Zion
             get => this[Position.X, Position.Y, Position.Z];
             set => this[Position.X, Position.Y, Position.Z] = value;
         }
-
         #endregion
 
         #region PublicMethods
@@ -76,15 +72,15 @@ namespace Zion
 
         public Tensor<T> Clone()
         {
-            Tensor<T> Result = new Tensor<T>(Size);
+            var Result = new Tensor<T>(Size);
 
-            foreach (int X in ZEnumerable.Range(Size.X))
+            for (var x = 0; x < Size.X; x++)
             {
-                foreach (int Y in ZEnumerable.Range(Size.Y))
+                for (var y = 0; y < Size.Y; y++)
                 {
-                    foreach (int Z in ZEnumerable.Range(Size.Z))
+                    for (var z = 0; z < Size.Z; z++)
                     {
-                        Result[X, Y, Z] = this[X, Y, Z];
+                        Result[x, y, z] = this[x, y, z];
                     }
                 }
             }
@@ -107,14 +103,14 @@ namespace Zion
                 return Clone();
             }
 
-            Vector3Int MatrixSize = End - Start;
-            Tensor<T> Result = new Tensor<T>(MatrixSize);
+            var MatrixSize = End - Start;
+            var Result     = new Tensor<T>(MatrixSize);
 
-            for (int x = 0; x < MatrixSize.X; x++)
+            for (var x = 0; x < MatrixSize.X; x++)
             {
-                for (int y = 0; y < MatrixSize.Y; y++)
+                for (var y = 0; y < MatrixSize.Y; y++)
                 {
-                    for (int z = 0; z < MatrixSize.Z; z++)
+                    for (var z = 0; z < MatrixSize.Z; z++)
                     {
                         Result[x, y, z] = this[Start.X + x, Start.Y + y, Start.Z + z];
                     }
@@ -126,15 +122,19 @@ namespace Zion
 
         public Tensor<T> Resize(Vector3Int NewSize)
         {
-            Tensor<T> Result = new Tensor<T>(NewSize);
+            var Result = new Tensor<T>(NewSize);
 
-            foreach (int X in ZEnumerable.Range(Math.Min(Width, NewSize.X)))
+            var MinX = Math.Min(Width, NewSize.X);
+            var MinY = Math.Min(Height, NewSize.Y);
+            var MinZ = Math.Min(Depth, NewSize.Z);
+            
+            for (int x = 0; x < MinX; x++)
             {
-                foreach (int Y in ZEnumerable.Range(Math.Min(Height, NewSize.Y)))
+                for (int y = 0; y < MinY; y++)
                 {
-                    foreach (int Z in ZEnumerable.Range(Math.Min(Depth, NewSize.Z)))
+                    for (int z = 0; z < MinZ; z++)
                     {
-                        Result[X, Y, Z] = this[X, Y, Z];
+                        Result[x, y, z] = this[x, y, z];
                     }
                 }
             }
@@ -145,12 +145,12 @@ namespace Zion
 
         public void Fill(T Value)
         {
-            Vector3Int Size = this.Size;
-            for (int x = 0; x < Size.X; x++)
+            var Size = this.Size;
+            for (var x = 0; x < Size.X; x++)
             {
-                for (int y = 0; y < Size.Y; y++)
+                for (var y = 0; y < Size.Y; y++)
                 {
-                    for (int z = 0; z < Size.Z; z++)
+                    for (var z = 0; z < Size.Z; z++)
                     {
                         Data[x, y, z] = Value;
                     }
@@ -160,12 +160,12 @@ namespace Zion
 
         public void Fill(Func<T> Value)
         {
-            Vector3Int Size = this.Size;
-            for (int x = 0; x < Size.X; x++)
+            var Size = this.Size;
+            for (var x = 0; x < Size.X; x++)
             {
-                for (int y = 0; y < Size.Y; y++)
+                for (var y = 0; y < Size.Y; y++)
                 {
-                    for (int z = 0; z < Size.Z; z++)
+                    for (var z = 0; z < Size.Z; z++)
                     {
                         Data[x, y, z] = Value();
                     }
@@ -175,12 +175,12 @@ namespace Zion
 
         public void Fill(Func<int, int, int, T> Function)
         {
-            Vector3Int Size = this.Size;
-            for (int x = 0; x < Size.X; x++)
+            var Size = this.Size;
+            for (var x = 0; x < Size.X; x++)
             {
-                for (int y = 0; y < Size.Y; y++)
+                for (var y = 0; y < Size.Y; y++)
                 {
-                    for (int z = 0; z < Size.Z; z++)
+                    for (var z = 0; z < Size.Z; z++)
                     {
                         Data[x, y, z] = Function(x, y, z);
                     }
@@ -190,12 +190,12 @@ namespace Zion
 
         public void Fill(Func<T, T> Function)
         {
-            Vector3Int Size = this.Size;
-            for (int x = 0; x < Size.X; x++)
+            var Size = this.Size;
+            for (var x = 0; x < Size.X; x++)
             {
-                for (int y = 0; y < Size.Y; y++)
+                for (var y = 0; y < Size.Y; y++)
                 {
-                    for (int z = 0; z < Size.Z; z++)
+                    for (var z = 0; z < Size.Z; z++)
                     {
                         Data[x, y, z] = Function(Data[x, y, z]);
                     }
@@ -206,7 +206,7 @@ namespace Zion
 
         public void ForEach(Action<T> Action)
         {
-            foreach (T Item in this)
+            foreach (var Item in this)
             {
                 Action(Item);
             }
@@ -215,14 +215,14 @@ namespace Zion
 
         public Tensor<I> Convert<I>(Converter<T, I> Converter)
         {
-            Vector3Int Size = this.Size;
-            Tensor<I> Result = new Tensor<I>(Size);
+            var Size   = this.Size;
+            var Result = new Tensor<I>(Size);
 
-            for (int x = 0; x < Size.X; x++)
+            for (var x = 0; x < Size.X; x++)
             {
-                for (int y = 0; y < Size.Y; y++)
+                for (var y = 0; y < Size.Y; y++)
                 {
-                    for (int z = 0; z < Size.Z; z++)
+                    for (var z = 0; z < Size.Z; z++)
                     {
                         Result[x, y, z] = Converter(Data[x, y, z]);
                     }
@@ -231,14 +231,13 @@ namespace Zion
 
             return Result;
         }
-
         #endregion
 
         #region IBinarySerializable
         public void Write(BinaryWriter Writer, Action<T> Write)
         {
             Writer.Write(Size);
-            foreach (T Item in this)
+            foreach (var Item in this)
             {
                 Write(Item);
             }
@@ -246,34 +245,35 @@ namespace Zion
 
         public static Tensor<T> Read(BinaryReader Reader, Func<T> Read)
         {
-            Tensor<T> Result = new Tensor<T>(Reader.Read<Vector3Int>());
+            var Result = new Tensor<T>(Reader.Read<Vector3Int>());
 
             Result.Fill(Read);
 
             return Result;
         }
-
         #endregion
 
         #region IEnumerable
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
 
         public IEnumerator<T> GetEnumerator()
         {
-            Vector3Int Size = this.Size;
+            var Size = this.Size;
 
-            for (int x = 0; x < Size.X; x++)
+            for (var x = 0; x < Size.X; x++)
             {
-                for (int y = 0; y < Size.Y; y++)
+                for (var y = 0; y < Size.Y; y++)
                 {
-                    for (int z = 0; z < Size.Z; z++)
+                    for (var z = 0; z < Size.Z; z++)
                     {
                         yield return Data[x, y, z];
                     }
                 }
             }
         }
-
         #endregion
     }
 }

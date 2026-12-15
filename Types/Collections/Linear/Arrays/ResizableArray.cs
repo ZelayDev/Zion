@@ -7,7 +7,6 @@ namespace Zion
     {
         #region Data
         private T[] Data;
-
         #endregion
 
         #region Properties
@@ -23,7 +22,6 @@ namespace Zion
                 }
             }
         }
-
         #endregion
 
         #region Constructors
@@ -36,7 +34,6 @@ namespace Zion
         {
             Data = Array.NotNull();
         }
-
         #endregion
 
         #region Indexers
@@ -52,11 +49,7 @@ namespace Zion
             set => Data[Index] = value;
         }
 
-        public T[] this[Range Range]
-        {
-            get => Data[Range];
-        }
-
+        public T[] this[Range Range] => Data[Range];
         #endregion
 
         #region PublicMethods
@@ -65,7 +58,7 @@ namespace Zion
             ArgumentOutOfRangeException.ThrowIfWithout(Start, Length);
             ArgumentOutOfRangeException.ThrowIfBeyond(Start + Count, Length);
 
-            T[] New = new T[Count];
+            var New = new T[Count];
             Array.Copy(Data, Start, New, 0, Count);
 
             return new ResizableArray<T>(New);
@@ -75,7 +68,7 @@ namespace Zion
         {
             ArgumentNullException.ThrowIfNull(Action);
 
-            foreach (T Item in Data)
+            foreach (var Item in Data)
             {
                 Action(Item);
             }
@@ -97,27 +90,26 @@ namespace Zion
 
         public ResizableArray<T> FromArray(T[] Source)
         {
-            return new ResizableArray<T>(ZArray.Clone(Source));
+            return new ResizableArray<T>(Source.Copy());
         }
 
 
         public T[] ToArray()
         {
-            return ZArray.Clone(Data);
+            return Data.Copy();
         }
 
         public List<T> ToList()
         {
             return new List<T>(Data);
         }
-
         #endregion
 
         #region IBinarySerializable
         public void Write(BinaryWriter Writer, Action<T> Write)
         {
             Writer.Write(Length);
-            foreach (T Item in Data)
+            foreach (var Item in Data)
             {
                 Write(Item);
             }
@@ -125,27 +117,28 @@ namespace Zion
 
         public static ResizableArray<T> Read(BinaryReader Reader, Func<T> Read)
         {
-            int Count = Reader.ReadInt32();
-            T[] Array = new T[Count];
+            var Count = Reader.ReadInt32();
+            var Array = new T[Count];
 
-            for (int i = 0; i < Count; i++)
+            for (var i = 0; i < Count; i++)
             {
                 Array[i] = Read();
             }
 
             return new ResizableArray<T>(Array);
         }
-
         #endregion
 
         #region IEnumerable
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-        
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+
         public IEnumerator<T> GetEnumerator()
         {
             return Data.Enumerate();
         }
-
         #endregion
     }
 }

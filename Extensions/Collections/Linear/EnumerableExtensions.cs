@@ -32,18 +32,7 @@
 
                 return Array;
             }
-
-
-            public bool IsNullOrEmpty()
-            {
-                if (Enumerable is null)
-                {
-                    return true;
-                }
-
-                using IEnumerator<T> Enumerator = Enumerable.GetEnumerator();
-                return !Enumerator.MoveNext();
-            }
+            
 
             public bool None(Func<T, bool> Condition)
             {
@@ -74,12 +63,6 @@
                     }
                 }
                 return false;
-            }
-
-            public bool Begins(IEnumerable<T> Target, Func<T, T, bool>? Equals)
-            {
-                Equals ??= (A, B) => A?.Equals(B) ?? false;
-                return ZEnumerable.ToPair(Enumerable.NotNull(), Target.NotNull()).All(Pair => Equals(Pair.Item1, Pair.Item2));
             }
 
 

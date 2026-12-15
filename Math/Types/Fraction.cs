@@ -755,8 +755,7 @@ namespace Zion.MathExpressions
         public static Fraction Sum(params IList<Fraction> Values)
         {
             ArgumentNullException.ThrowIfNull(Values);
-
-            if (Values.IsNullOrEmpty()) { return Zero; }
+            
             if (Values.Count == 1) { return Values[0]; }
             if (Values.Any(m => m.IsNaN)) { return NaN; }
 
@@ -821,7 +820,6 @@ namespace Zion.MathExpressions
         {
             ArgumentNullException.ThrowIfNull(Members);
 
-            if (Members.IsNullOrEmpty()) { return Zero; }
             if (!Members.HasAtLeast(2)) { return Members.First(); }
             if (Members.Any(m => m.IsNaN)) { return NaN; }
 

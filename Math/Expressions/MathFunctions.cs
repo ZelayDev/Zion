@@ -127,7 +127,7 @@
                 }
 
                 return new GroupFunction(Values,
-                    (Values, Accuracy) => Function(List.Convert(Values, Value => Value.GetValue(Accuracy)), Accuracy));
+                    (Values, Accuracy) => Function(Values.ConvertToArray(Value => Value.GetValue(Accuracy)), Accuracy));
             };
         }
 
@@ -143,7 +143,7 @@
                 }
 
                 return new GroupFunction(Values,
-                    (Values, Accuracy) => Function(List.Convert(Values, Value => Value.GetValue(Accuracy))));
+                    (Values, Accuracy) => Function(Values.ConvertToArray(Value => Value.GetValue(Accuracy))));
             };
         }
     }

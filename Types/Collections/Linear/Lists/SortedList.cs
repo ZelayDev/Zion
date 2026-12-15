@@ -30,13 +30,13 @@ namespace Zion
         {
             ArgumentOutOfRangeException.ThrowIfNegativeOrZero(Capacity);
             this.Comparer = Comparer ?? Comparer<T>.Default;
-            Data = new T[Capacity];
+            Data          = new T[Capacity];
         }
 
         private SortedList(T[] Data, int Count)
         {
-            Comparer = Comparer<T>.Default;
-            this.Data = Data;
+            Comparer   = Comparer<T>.Default;
+            this.Data  = Data;
             this.Count = Count;
             Update();
         }
@@ -54,7 +54,7 @@ namespace Zion
             {
                 ArgumentOutOfRangeException.ThrowIfWithout(Index, Count);
 
-                var ValidLeft = Index == 0 || Compare(value, Data[Index - 1]) >= 0;
+                var ValidLeft  = Index == 0 || Compare(value, Data[Index - 1]) >= 0;
                 var ValidRight = Index == Count - 1 || Compare(value, Data[Index + 1]) <= 0;
 
                 if (ValidLeft && ValidRight)
@@ -128,7 +128,7 @@ namespace Zion
                 return;
             }
 
-            var ValidLeft = TargetIndex == 0 || Compare(Item, Data[TargetIndex - 1]) >= 0;
+            var ValidLeft  = TargetIndex == 0 || Compare(Item, Data[TargetIndex - 1]) >= 0;
             var ValidRight = TargetIndex == Count || Compare(Item, Data[TargetIndex]) <= 0;
 
             if (ValidLeft && ValidRight)
@@ -154,14 +154,14 @@ namespace Zion
 
             while (Min <= Max)
             {
-                var Target = Min + ((Max - Min) >> 1);
+                var Target    = Min + ((Max - Min) >> 1);
                 var Comparing = Compare(Item, Data[Target]);
 
                 if (Comparing == 0)
                 {
                     return Target;
                 }
-                if (Int32.IsNegative(Comparing))
+                if (int.IsNegative(Comparing))
                 {
                     Max = Target - 1;
                 }
@@ -187,14 +187,14 @@ namespace Zion
 
         public int FindFirstAtLeast(T Target)
         {
-            var Data = this.Data;
+            var Data     = this.Data;
             var Comparer = this.Comparer;
 
             if (Count == 0 || Comparer.Compare(Data[Count - 1], Target) < 0)
             {
                 return -1;
             }
-            
+
             var Min = 0;
             var Max = Count;
 
@@ -264,9 +264,9 @@ namespace Zion
                 return;
             }
 
-            var End = Start + Count;
+            var End = this.Count - (Start + Count);
 
-            foreach (var i in ZEnumerable.Range(this.Count - End))
+            for (var i = 0; i < End; i++)
             {
                 Data[Start + i] = Data[End + i];
             }
@@ -317,11 +317,11 @@ namespace Zion
         public List<T> ToList()
         {
             var Count = this.Count;
-            var List = new List<T>(Count);
-            
+            var List  = new List<T>(Count);
+
             CollectionsMarshal.SetCount(List, Count);
             Data.AsSpan(0, Count).CopyTo(CollectionsMarshal.AsSpan(List));
-            
+
             return List;
         }
 
@@ -381,7 +381,7 @@ namespace Zion
 
             while (Min <= Max)
             {
-                var Target = Min + ((Max - Min) >> 1);
+                var Target    = Min + ((Max - Min) >> 1);
                 var Comparing = Compare(Item, Data[Target]);
 
                 if (Comparing == 0)

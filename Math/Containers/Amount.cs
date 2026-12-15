@@ -16,7 +16,7 @@
 
         public Fraction GetValue(int Accuracy)
         {
-            return Fraction.Sum(List.Convert(Members, Value => Value.GetValue(Accuracy)));
+            return Fraction.Sum(Members.ConvertAll(Value => Value.GetValue(Accuracy)));
         }
 
         public IMathTerm Simplify()

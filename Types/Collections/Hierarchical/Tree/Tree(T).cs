@@ -43,7 +43,7 @@ namespace Zion
             : this(Value, new List<Tree<T>>(0), Parent) { }
 
         public Tree(T Value, IList<T> Childs, Tree<T>? Parent = null)
-            : this(Value, List.ConvertAll(Childs, ToTree), Parent) { }
+            : this(Value, Childs.ConvertAll(ToTree), Parent) { }
 
         public Tree(T Value, IList<Tree<T>> Childs, Tree<T>? Parent = null)
             : this(Value, Childs.ToList(), Parent) { }
@@ -153,12 +153,12 @@ namespace Zion
 
         public void SetChilds(IList<T> Childs)
         {
-            this.Childs = List.ConvertAll(Childs, ToTree);
+            this.Childs = Childs.ConvertAll(ToTree);
         }
 
         public void SetChilds<I>(IList<I> Childs, Func<I, Tree<T>> Converter)
         {
-            this.Childs = List.ConvertAll(Childs, Converter);
+            this.Childs = Childs.ConvertAll(Converter);
         }
 
 
