@@ -51,7 +51,7 @@ namespace Zion.Geometry
                 return new Vector2<T>(A.X + B.X, A.Y + B.Y);
             }
         }
-
+        
         extension<T>(Vector2<T> Value) where T : ISubtractionOperators<T, T, T>
         {
             public static Vector2<T> operator -(Vector2<T> A, Vector2<T> B)
@@ -137,6 +137,28 @@ namespace Zion.Geometry
         #endregion
         
         #region Functions
+        extension<T>(Vector2<T> Value) where T : IAdditionOperators<T, T, T>, ISubtractionOperators<T, T, T>, IMultiplyOperators<T, T, T>
+        {
+            public static Vector2<T> Lerp(Vector2<T> A, Vector2<T> B, T Alpha)
+            {
+                var X = A.X + (B.X - A.X) * Alpha;
+                var Y = A.Y + (B.Y - A.Y) * Alpha;
+
+                return new Vector2<T>(X, Y);
+            }
+        }
+        
+        extension<T>(Vector2<T> Value) where T : IAdditionOperators<T, T, T>, ISubtractionOperators<T, T, T>, IMultiplyOperators<T, float, T>
+        {
+            public static Vector2<T> Lerp(Vector2<T> A, Vector2<T> B, float Alpha)
+            {
+                var X = A.X + (B.X - A.X) * Alpha;
+                var Y = A.Y + (B.Y - A.Y) * Alpha;
+
+                return new Vector2<T>(X, Y);
+            }
+        }
+        
         extension<T>(Vector2<T> Value) where T : INumberBase<T>
         {
             public static Vector2<T> Zero   => new(T.Zero);

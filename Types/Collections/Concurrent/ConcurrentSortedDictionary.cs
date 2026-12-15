@@ -75,7 +75,7 @@
         #endregion
 
         #region Public Methods
-        public bool TryGetValue(TKey Key, out TValue Value)
+        public bool TryGetValue(TKey Key, out TValue? Value)
         {
             Lock.EnterReadLock();
             try

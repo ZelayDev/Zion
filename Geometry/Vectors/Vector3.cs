@@ -385,7 +385,7 @@ namespace Zion.Geometry
 
         public static Vector3 Sign(in Vector3 Value)
         {
-            return new Vector3(Single.Sign(Value.X), Single.Sign(Value.Y), Single.Sign(Value.Z));
+            return new Vector3(float.Sign(Value.X), float.Sign(Value.Y), float.Sign(Value.Z));
         }
 
 
@@ -465,12 +465,12 @@ namespace Zion.Geometry
 
         public static bool IsPositive(in Vector3 Value)
         {
-            return Single.IsPositive(Value.X) && Single.IsPositive(Value.Y) && Single.IsPositive(Value.Z);
+            return float.IsPositive(Value.X) && float.IsPositive(Value.Y) && float.IsPositive(Value.Z);
         }
 
         public static bool IsNegative(in Vector3 Value)
         {
-            return Single.IsNegative(Value.X) || Single.IsNegative(Value.Y) || Single.IsNegative(Value.Z);
+            return float.IsNegative(Value.X) || float.IsNegative(Value.Y) || float.IsNegative(Value.Z);
         }
         #endregion
         #endregion

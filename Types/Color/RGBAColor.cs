@@ -4,8 +4,9 @@ using Zion.Serialization;
 
 namespace Zion
 {
-    [Serializable, StructLayout(LayoutKind.Sequential)]
-    public struct RGBAColor : IRGBColor, IBinarySerializable<RGBAColor>
+    [Serializable]
+    [StructLayout(LayoutKind.Sequential)]
+    public struct RGBAColor : IBinarySerializable<RGBAColor>, IEquatable<RGBAColor>
     {
         public byte R { get; set; }
         public byte G { get; set; }
@@ -20,13 +21,15 @@ namespace Zion
             B = Value;
             A = byte.MaxValue;
         }
+
         public RGBAColor(byte R, byte G, byte B)
         {
             this.R = R;
             this.G = G;
             this.B = B;
-            this.A = byte.MaxValue;
+            A      = byte.MaxValue;
         }
+
         public RGBAColor(byte R, byte G, byte B, byte A)
         {
             this.R = R;
@@ -34,18 +37,20 @@ namespace Zion
             this.B = B;
             this.A = A;
         }
+
         public RGBAColor(RGBColor Color)
         {
-            this.R = Color.R;
-            this.G = Color.G;
-            this.B = Color.B;
-            this.A = byte.MaxValue;
+            R = Color.R;
+            G = Color.G;
+            B = Color.B;
+            A = byte.MaxValue;
         }
+
         public RGBAColor(RGBColor Color, byte A)
         {
-            this.R = Color.R;
-            this.G = Color.G;
-            this.B = Color.B;
+            R      = Color.R;
+            G      = Color.G;
+            B      = Color.B;
             this.A = A;
         }
 
@@ -54,6 +59,7 @@ namespace Zion
         {
             return A.R == B.R && A.G == B.G && A.B == B.B && A.A == B.A;
         }
+
         public static bool operator !=(RGBAColor A, RGBAColor B)
         {
             return A.R != B.R || A.G != B.G || A.B != B.B || A.A != B.A;
@@ -63,11 +69,13 @@ namespace Zion
         {
             return A.R == B.R && A.G == B.G && A.B == B.B;
         }
+
         public static bool operator !=(RGBAColor A, RGBColor B)
         {
             return A.R != B.R || A.G != B.G || A.B != B.B;
         }
 
+        
         public static RGBAColor operator *(RGBAColor A, float B)
         {
             return new RGBAColor
@@ -79,29 +87,36 @@ namespace Zion
             );
         }
 
+        
         public static implicit operator RGBColor(RGBAColor Color)
         {
             return new RGBColor(Color.R, Color.G, Color.B);
         }
+
         public static implicit operator RGBAColor(RGBColor Color)
         {
             return new RGBAColor(Color.R, Color.G, Color.B);
         }
 
 
-        public override readonly string ToString()
+        public override string ToString()
         {
             return $"({R}, {G}, {B}, {A})";
-        }
-
-        public override bool Equals([NotNullWhen(true)] object? Object)
-        {
-            return Object is RGBAColor Color && this == Color;
         }
 
         public override int GetHashCode()
         {
             return R | (G << 8) | (B << 16) | (A << 24);
+        }
+        
+        public override bool Equals([NotNullWhen(true)] object? Object)
+        {
+            return Object is RGBAColor Color && this == Color;
+        }
+        
+        public bool Equals(RGBAColor Other)
+        {
+            return R == Other.R && G == Other.G && B == Other.B && A == Other.A;
         }
 
 

@@ -23,7 +23,7 @@ namespace Zion
         public ArenaRegion(T[][] Chunks, int Start, int Length)
         {
             this.Chunks = Chunks;
-            this.Start = Start;
+            this.Start  = Start;
             this.Length = Length;
         }
         #endregion
@@ -35,13 +35,13 @@ namespace Zion
             {
                 ArgumentOutOfRangeException.ThrowIfWithout(Index, Length);
 
-                var Global = Start + Index;
+                var Global     = Start + Index;
                 var ChunkIndex = Arena<T>.GetChunkIndex(Global);
                 var LocalIndex = Arena<T>.GetLocalIndex(Global);
 
                 ref var FirstChunk = ref MemoryMarshal.GetArrayDataReference(Chunks);
-                ref var Chunk = ref Unsafe.Add(ref FirstChunk, ChunkIndex);
-                ref var FirstItem = ref MemoryMarshal.GetArrayDataReference(Chunk);
+                ref var Chunk      = ref Unsafe.Add(ref FirstChunk, ChunkIndex);
+                ref var FirstItem  = ref MemoryMarshal.GetArrayDataReference(Chunk);
 
                 return Unsafe.Add(ref FirstItem, LocalIndex);
             }
@@ -49,13 +49,13 @@ namespace Zion
             {
                 ArgumentOutOfRangeException.ThrowIfWithout(Index, Length);
 
-                var Global = Start + Index;
+                var Global     = Start + Index;
                 var ChunkIndex = Arena<T>.GetChunkIndex(Global);
                 var LocalIndex = Arena<T>.GetLocalIndex(Global);
 
                 ref var FirstChunk = ref MemoryMarshal.GetArrayDataReference(Chunks);
-                ref var Chunk = ref Unsafe.Add(ref FirstChunk, ChunkIndex);
-                ref var FirstItem = ref MemoryMarshal.GetArrayDataReference(Chunk);
+                ref var Chunk      = ref Unsafe.Add(ref FirstChunk, ChunkIndex);
+                ref var FirstItem  = ref MemoryMarshal.GetArrayDataReference(Chunk);
 
                 Unsafe.Add(ref FirstItem, LocalIndex) = value;
             }
@@ -95,7 +95,7 @@ namespace Zion
         {
             return $"[Start:{Start}, Length:{Length}]";
         }
-        
+
         public override bool Equals([NotNullWhen(true)] object? Object)
         {
             return Object is ArenaRegion<T> Region && this == Region;
@@ -149,7 +149,7 @@ namespace Zion
             }
 
             var FirstChunk = Arena<T>.GetChunkIndex(Start);
-            var LastChunk = Arena<T>.GetChunkIndex(Start + Length - 1);
+            var LastChunk  = Arena<T>.GetChunkIndex(Start + Length - 1);
 
             return LastChunk - FirstChunk + 1;
         }
@@ -157,7 +157,7 @@ namespace Zion
         public Span<T> GetChunk(int ChunkIndex)
         {
             var FirstChunk = Arena<T>.GetChunkIndex(Start);
-            var LastChunk = Arena<T>.GetChunkIndex(Start + Length - 1);
+            var LastChunk  = Arena<T>.GetChunkIndex(Start + Length - 1);
 
             if ((uint)ChunkIndex >= (uint)Chunks.Length)
             {

@@ -51,7 +51,7 @@ namespace Zion
             Source.Release(Collection);
         }
 
-        
+
         public ArenaSpan<T> AsSpan()
         {
             return Region.AsSpan();
@@ -62,15 +62,15 @@ namespace Zion
             ArgumentOutOfRangeException.ThrowIfNegative(Start);
             ArgumentOutOfRangeException.ThrowIfNegative(Length);
             ArgumentOutOfRangeException.ThrowIfGreaterThan(Start + Length, Region.Length);
-            
+
             var End = Start + Length;
 
             var FirstChunk = Arena<T>.GetChunkIndex(Start);
-            var LastChunk = Arena<T>.GetChunkIndex(End);
-            
+            var LastChunk  = Arena<T>.GetChunkIndex(End);
+
             if (FirstChunk == LastChunk)
             {
-                var Chunk = Region.Chunks[FirstChunk];
+                var Chunk      = Region.Chunks[FirstChunk];
                 var LocalStart = Arena<T>.GetLocalIndex(Start);
 
                 Span = new Span<T>(Chunk, LocalStart, Length);
@@ -80,8 +80,8 @@ namespace Zion
             Span = Span<T>.Empty;
             return false;
         }
-        
-        
+
+
         public A Allocate<A>(int Capacity) where A : ArenaCollection<T>, new()
         {
             return Source.Allocate<A>(Capacity);

@@ -25,9 +25,9 @@ namespace Zion
         {
             public static IBinarySerializer<string> Serializer => _Serializer;
 
-            private static HashSet<char> ClosingBrackets => _ClosingBrackets;
+            public static HashSet<char> ClosingBrackets => _ClosingBrackets;
 
-            private static Dictionary<char, char> Brackets => _Brackets;
+            public static Dictionary<char, char> Brackets => _Brackets;
 
 
             public string RemoveChars(Predicate<char> Condition)
@@ -582,22 +582,20 @@ namespace Zion
                     return true;
                 }
 
-                var Stack   = new Stack<char>(String.Length / 2 + 1);
-                var Current = '\0';
+                var Stack   = new Stack<char>();
 
-                for (var i = 0; i < String.Length; i++)
+                foreach (var Char in String)
                 {
-                    Current = String[i];
-
-                    if (Brackets.TryGetValue(Current, out var ClosedBracket))
+                    if (Brackets.TryGetValue(Char, out var ClosedBracket))
                     {
                         Stack.Push(ClosedBracket);
                     }
-                    else if (ClosedBrackets.Contains(Current) && (Stack.Count == 0 || Current != Stack.Pop()))
+                    else if (ClosedBrackets.Contains(Char) && (Stack.Count == 0 || Char != Stack.Pop()))
                     {
                         return false;
                     }
                 }
+                
                 return Stack.Count == 0;
             }
 
@@ -808,8 +806,8 @@ namespace Zion
                     }
                 }
             }
-            
-            
+
+
             public int Skip(int Start, Predicate<char> Condition)
             {
                 ArgumentNullException.ThrowIfNull(String);

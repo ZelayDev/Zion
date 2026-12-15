@@ -5,7 +5,7 @@ using Zion.Serialization;
 namespace Zion
 {
     [StructLayout(LayoutKind.Sequential)]
-    public readonly struct Segment : IEquatable<Segment>, IBinarySerializable<Segment>
+    public readonly record struct Segment(int Start, int Length) : IBinarySerializable<Segment>
     {
         public static readonly Segment            Empty            = new(0, 0);
         public static readonly IComparer<Segment> ByLengthComparer = new ByLengthSegmentComparer();
@@ -18,47 +18,11 @@ namespace Zion
         public int End => Start + Length;
 
 
-        public Segment(int Start, int Length)
-        {
-            ArgumentOutOfRangeException.ThrowIfNegative(Start);
-            ArgumentOutOfRangeException.ThrowIfNegative(Length);
-            this.Start = Start;
-            this.Length = Length;
-        }
-
-
-        public static bool operator ==(Segment A, Segment B)
-        {
-            return A.Start == B.Start && A.Length == B.Length;
-        }
-
-        public static bool operator !=(Segment A, Segment B)
-        {
-            return A.Start != B.Start || A.Length != B.Length;
-        }
-
-
         public override string ToString()
         {
-            return $"[Start:{Start}, Length:{Length}]";
+            return $"[{Start}..{Length})";
         }
 
-        public override int GetHashCode()
-        {
-            return HashCode.Combine(Start, Length);
-        }
-
-        public override bool Equals(object? Object)
-        {
-            return Object is Segment Segment && this == Segment;
-        }
-
-
-        public void Out(out int Start, out int Count)
-        {
-            Start = this.Start;
-            Count = Length;
-        }
 
         public bool IsWithin(ICollection Collection)
         {
@@ -77,12 +41,6 @@ namespace Zion
             {
                 throw new IndexOutOfRangeException("Range out of Collection range");
             }
-        }
-
-
-        public bool Equals(Segment Other)
-        {
-            return this == Other;
         }
 
 

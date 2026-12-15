@@ -24,11 +24,11 @@ namespace Zion
             Length = Capacity;
 
             var GroupCount = GetGroupCount(Capacity);
-            var Buffer = Data.ToArray();
+            var Buffer     = Data.ToArray();
 
             if (Buffer.Length != GroupCount)
             {
-                System.Array.Resize(ref Buffer, GroupCount);
+                Array.Resize(ref Buffer, GroupCount);
             }
 
             MaskRemainder(Buffer, Capacity);
@@ -61,7 +61,7 @@ namespace Zion
             else
             {
                 var Copy = new ulong[GroupCount];
-                System.Array.Copy(Bits, Copy, GroupCount);
+                Array.Copy(Bits, Copy, GroupCount);
                 MaskRemainder(Copy, Length);
                 this.Bits = Copy;
             }
@@ -94,14 +94,14 @@ namespace Zion
             ArgumentNullException.ThrowIfNull(Value);
 
             var GroupCount = Value.Bits.Length;
-            var Result = new ulong[GroupCount];
+            var Result     = new ulong[GroupCount];
 
             for (var Group = 0; Group < GroupCount; Group++)
             {
                 Result[Group] = ~Value.Bits[Group];
             }
 
-            return new BitArray(Value.Length, Result, TakeOwnership: true);
+            return new BitArray(Value.Length, Result, true);
         }
         #endregion
 
@@ -123,14 +123,14 @@ namespace Zion
             }
 
             var GroupCount = GetGroupCount(NewLength);
-            var Result = new ulong[GroupCount];
+            var Result     = new ulong[GroupCount];
 
             var CopyGroupCount = Math.Min(BitArray.Bits.Length, GroupCount);
-            System.Array.Copy(BitArray.Bits, Result, CopyGroupCount);
+            Array.Copy(BitArray.Bits, Result, CopyGroupCount);
 
             MaskRemainder(Result, NewLength);
 
-            BitArray = new BitArray(NewLength, Result, TakeOwnership: true);
+            BitArray = new BitArray(NewLength, Result, true);
         }
         #endregion
 
@@ -138,14 +138,14 @@ namespace Zion
         public BitArray Clone()
         {
             var Copy = new ulong[Bits.Length];
-            System.Array.Copy(Bits, Copy, Bits.Length);
-            return new BitArray(Length, Copy, TakeOwnership: true);
+            Array.Copy(Bits, Copy, Bits.Length);
+            return new BitArray(Length, Copy, true);
         }
 
         public BitList ToBitList()
         {
             var Copy = new ulong[Bits.Length];
-            System.Array.Copy(Bits, Copy, Bits.Length);
+            Array.Copy(Bits, Copy, Bits.Length);
             return new BitList(Copy, Length);
         }
         #endregion
@@ -167,14 +167,14 @@ namespace Zion
             ArgumentOutOfRangeException.ThrowIfNegative(Count);
 
             var GroupCount = GetGroupCount(Count);
-            var Buffer = new ulong[GroupCount];
+            var Buffer     = new ulong[GroupCount];
 
             for (var Group = 0; Group < GroupCount; Group++)
             {
                 Buffer[Group] = Reader.ReadUInt64();
             }
 
-            return new BitArray(Count, Buffer, TakeOwnership: true);
+            return new BitArray(Count, Buffer, true);
         }
         #endregion
 
@@ -205,18 +205,18 @@ namespace Zion
             ArgumentNullException.ThrowIfNull(Right);
             ArgumentNullException.ThrowIfNull(Convert);
 
-            var ResultLength = Math.Max(Left.Length, Right.Length);
+            var ResultLength     = Math.Max(Left.Length, Right.Length);
             var ResultGroupCount = GetGroupCount(ResultLength);
-            var Result = new ulong[ResultGroupCount];
+            var Result           = new ulong[ResultGroupCount];
 
             for (var Group = 0; Group < ResultGroupCount; Group++)
             {
-                var LeftWord  = Group < Left.Bits.Length  ? Left.Bits[Group]  : 0UL;
+                var LeftWord  = Group < Left.Bits.Length ? Left.Bits[Group] : 0UL;
                 var RightWord = Group < Right.Bits.Length ? Right.Bits[Group] : 0UL;
                 Result[Group] = Convert(LeftWord, RightWord);
             }
 
-            return new BitArray(ResultLength, Result, TakeOwnership: true);
+            return new BitArray(ResultLength, Result, true);
         }
 
         private static void MaskRemainder(ulong[] Buffer, int Length)

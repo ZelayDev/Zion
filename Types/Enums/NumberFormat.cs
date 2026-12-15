@@ -1,6 +1,6 @@
 ﻿namespace Zion
 {
-    public enum NumberFormat
+    public enum NumberFormat : byte
     {
         Decimal,
         Hexadecimal,

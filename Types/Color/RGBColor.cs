@@ -6,40 +6,38 @@ using Zion.Serialization;
 
 namespace Zion
 {
-    [Serializable, StructLayout(LayoutKind.Sequential)]
-    public struct RGBColor : IBinarySerializable<RGBColor>, IEnumerable<byte>
+    [Serializable]
+    [StructLayout(LayoutKind.Sequential)]
+    public struct RGBColor : IBinarySerializable<RGBColor>, IEquatable<RGBColor>
     {
         public int BinarySize => 3;
 
-        public byte R { get; set; }
-        public byte G { get; set; }
-        public byte B { get; set; }
+        public byte R;
+        public byte G;
+        public byte B;
 
-        /// <summary>
-        /// Range: [0; 255]
-        /// </summary>
-        public float Brightness => (R * 0.2126f) + (G * 0.7152f) + (B * 0.0722f);
+        public float Brightness => R * 0.2126f + G * 0.7152f + B * 0.0722f;
 
-        public static readonly RGBColor Black = new RGBColor(0);
-        public static readonly RGBColor DarkGray = new RGBColor(128);
-        public static readonly RGBColor Gray = new RGBColor(182);
-        public static readonly RGBColor White = new RGBColor(255);
+        public static readonly RGBColor Black    = new(0);
+        public static readonly RGBColor DarkGray = new(128);
+        public static readonly RGBColor Gray     = new(182);
+        public static readonly RGBColor White    = new(255);
 
-        public static readonly RGBColor DarkBlue = new RGBColor(0, 0, 255);
-        public static readonly RGBColor DarkGreen = new RGBColor(85, 177, 85);
-        public static readonly RGBColor DarkCyan = new RGBColor(0, 128, 128);
-        public static readonly RGBColor DarkRed = new RGBColor(128, 0, 0);
-        public static readonly RGBColor DarkMagenta = new RGBColor(128, 0, 128);
-        public static readonly RGBColor DarkYellow = new RGBColor(128, 128, 0);
+        public static readonly RGBColor DarkBlue    = new(0, 0, 255);
+        public static readonly RGBColor DarkGreen   = new(85, 177, 85);
+        public static readonly RGBColor DarkCyan    = new(0, 128, 128);
+        public static readonly RGBColor DarkRed     = new(128, 0, 0);
+        public static readonly RGBColor DarkMagenta = new(128, 0, 128);
+        public static readonly RGBColor DarkYellow  = new(128, 128, 0);
 
-        public static readonly RGBColor Blue = new RGBColor(41, 161, 221);
-        public static readonly RGBColor Green = new RGBColor(0, 255, 0);
-        public static readonly RGBColor Cyan = new RGBColor(0, 255, 255);
-        public static readonly RGBColor Red = new RGBColor(255, 0, 0);
-        public static readonly RGBColor Magenta = new RGBColor(255, 0, 255);
-        public static readonly RGBColor Yellow = new RGBColor(255, 255, 0);
-        public static readonly RGBColor Orange = new RGBColor(247, 102, 3);
-        public static readonly RGBColor Violet = new RGBColor(144, 40, 241);
+        public static readonly RGBColor Blue    = new(41, 161, 221);
+        public static readonly RGBColor Green   = new(0, 255, 0);
+        public static readonly RGBColor Cyan    = new(0, 255, 255);
+        public static readonly RGBColor Red     = new(255, 0, 0);
+        public static readonly RGBColor Magenta = new(255, 0, 255);
+        public static readonly RGBColor Yellow  = new(255, 255, 0);
+        public static readonly RGBColor Orange  = new(247, 102, 3);
+        public static readonly RGBColor Violet  = new(144, 40, 241);
 
 
         public RGBColor(byte Value)
@@ -48,12 +46,14 @@ namespace Zion
             G = Value;
             B = Value;
         }
+
         public RGBColor(byte R, byte G, byte B)
         {
             this.R = R;
             this.G = G;
             this.B = B;
         }
+
         public RGBColor(Color Color)
         {
             R = Color.R;
@@ -66,11 +66,23 @@ namespace Zion
         {
             return A.R == B.R && A.G == B.G && A.B == B.B;
         }
+
         public static bool operator !=(RGBColor A, RGBColor B)
         {
             return A.R != B.R || A.G != B.G || A.B != B.B;
         }
+        
+        public static bool operator ==(RGBColor A, RGBAColor B)
+        {
+            return A.R == B.R && A.G == B.G && A.B == B.B;
+        }
 
+        public static bool operator !=(RGBColor A, RGBAColor B)
+        {
+            return A.R != B.R || A.G != B.G || A.B != B.B;
+        }
+
+        
         public static RGBColor operator *(RGBColor A, float B)
         {
             return new RGBColor
@@ -80,6 +92,7 @@ namespace Zion
                 (byte)Math.Clamp(A.B * B, 0f, 255f));
         }
 
+        
         public static implicit operator Color(RGBColor Color)
         {
             return System.Drawing.Color.FromArgb(Color.R, Color.G, Color.B);
@@ -87,7 +100,7 @@ namespace Zion
 
         public static implicit operator uint(RGBColor Color)
         {
-            return (uint)(Color.R << 16 | Color.G << 8 | Color.B);
+            return (uint)((Color.R << 16) | (Color.G << 8) | Color.B);
         }
 
 
@@ -96,41 +109,44 @@ namespace Zion
             return $"({R}, {G}, {B})";
         }
 
+        public override int GetHashCode()
+        {
+            return R | (G << 8) | (B << 16);
+        }
+        
         public override bool Equals([NotNullWhen(true)] object? Object)
         {
             return Object is RGBColor Color && this == Color;
         }
-
-        public override int GetHashCode()
+        
+        public bool Equals(RGBColor Other)
         {
-            return R | (G << 8) | (B << 16);
+            return R == Other.R && G == Other.G && B == Other.B;
         }
 
 
         public static RGBColor Parse(string String)
         {
-            ArgumentNullException.ThrowIfNullOrEmpty(String);
-
             if (String.StartsWith('#') && String.Length == 7)
             {
                 if (String.Length == 7)
                 {
-                    byte R = HexToByte(String[1..3], 'R');
-                    byte G = HexToByte(String[3..5], 'G');
-                    byte B = HexToByte(String[5..7], 'B');
+                    var R = HexToByte(String[1..3], 'R');
+                    var G = HexToByte(String[3..5], 'G');
+                    var B = HexToByte(String[5..7], 'B');
 
                     return new RGBColor(R, G, B);
                 }
             }
 
-            byte[] Result = new byte[3];
+            var Result = new byte[3];
 
-            int Start = 0;
-            int Index = 0;
+            var Start = 0;
+            var Index = 0;
 
             try
             {
-                for (int i = 0; i < 3; i++)
+                for (var i = 0; i < 3; i++)
                 {
                     Index = String.Skip(Index, Char => !char.IsDigit(Char));
                     Start = Index;
@@ -181,7 +197,7 @@ namespace Zion
 
         public string ToHexString()
         {
-            string Format = "X2";
+            var Format = "X2";
             return $"#{R.ToString(Format)}{G.ToString(Format)}{B.ToString(Format)}";
         }
 
@@ -201,18 +217,6 @@ namespace Zion
             {
                 throw new FormatException($"Incorrect hex format(={String}) of ({Identifier})");
             }
-        }
-
-        public IEnumerator<byte> GetEnumerator()
-        {
-            yield return R;
-            yield return G;
-            yield return B;
-        }
-
-        IEnumerator IEnumerable.GetEnumerator()
-        {
-            return GetEnumerator();
         }
     }
 }

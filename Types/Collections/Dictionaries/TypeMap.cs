@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using System.Data.Common;
 
 namespace Zion
 {
@@ -17,13 +16,13 @@ namespace Zion
 
         public TypeMap(int Capacity)
         {
-            Data = new(Capacity);
+            Data = new Dictionary<Type, object>(Capacity);
         }
 
         public TypeMap(ICollection Collection)
         {
-            Data = new(Collection.Count + 10);
-            foreach (object Item in Collection.NotNull())
+            Data = new Dictionary<Type, object>(Collection.Count + 10);
+            foreach (var Item in Collection.NotNull())
             {
                 Add(Item);
             }
@@ -37,7 +36,7 @@ namespace Zion
 
         public bool TryGet<T>(out T Value)
         {
-            if (Data.TryGetValue(typeof(T), out object? Object))
+            if (Data.TryGetValue(typeof(T), out var Object))
             {
                 Value = (T)Object;
                 return true;
@@ -48,7 +47,8 @@ namespace Zion
 
         public void Set<T>(T Value)
         {
-            Data[Value.NotNull().GetType()] = Value;
+            ArgumentNullException.ThrowIfNull(Value);
+            Data[Value.GetType()] = Value;
         }
 
 

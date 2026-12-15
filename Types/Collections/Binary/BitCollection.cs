@@ -73,7 +73,7 @@ namespace Zion
         #region Operators
         public static bool operator ==(BitCollection? Left, BitCollection? Right)
         {
-            if (Object.CompareReferences(Left, Right, out var ReferenceComparison))
+            if (object.CompareReferences(Left, Right, out var ReferenceComparison))
             {
                 return ReferenceComparison;
             }
@@ -83,13 +83,13 @@ namespace Zion
                 return false;
             }
 
-            var TotalBitCount = Left.Length;
-            var FullGroupCount = TotalBitCount >> BinaryGroupSize;
+            var TotalBitCount     = Left.Length;
+            var FullGroupCount    = TotalBitCount >> BinaryGroupSize;
             var RemainderBitCount = TotalBitCount & RemainderFilter;
 
             if (FullGroupCount > 0)
             {
-                var LeftSpan = Left.Bits.AsSpan(0, FullGroupCount);
+                var LeftSpan  = Left.Bits.AsSpan(0, FullGroupCount);
                 var RightSpan = Right.Bits.AsSpan(0, FullGroupCount);
 
                 if (!LeftSpan.SequenceEqual(RightSpan))
@@ -116,10 +116,9 @@ namespace Zion
         #region OverrideMethods
         public override string ToString()
         {
-            var BitCount = Length;
-            var ByteCount = GetByteCount();
+            var BitCount  = Length;
 
-            var FullByteCount = BitCount >> 3;
+            var FullByteCount     = BitCount >> 3;
             var RemainderBitCount = BitCount & 0b111;
 
             var SeparatorCount = RemainderBitCount > 0 ? FullByteCount : FullByteCount - 1;
@@ -131,14 +130,14 @@ namespace Zion
 
             var TotalCharacterCount = BitCount + SeparatorCount + 2;
 
-            return String.Create
+            return string.Create
             (
                 TotalCharacterCount,
                 (Collection: this, BitCount, FullByteCount, RemainderBitCount),
                 static (Span, State) =>
                 {
                     var Source = State.Collection.AsByteSpan();
-                    var Index = 1;
+                    var Index  = 1;
 
                     for (var ByteIndex = 0; ByteIndex < State.FullByteCount; ByteIndex++)
                     {
@@ -161,7 +160,7 @@ namespace Zion
                         }
                     }
 
-                    Span[0] = '[';
+                    Span[0]  = '[';
                     Span[^1] = ']';
                 }
             );
@@ -177,8 +176,8 @@ namespace Zion
             var Hash = new HashCode();
             Hash.Add(Length);
 
-            var TotalBitCount = Length;
-            var FullGroupCount = TotalBitCount >> BinaryGroupSize;
+            var TotalBitCount     = Length;
+            var FullGroupCount    = TotalBitCount >> BinaryGroupSize;
             var RemainderBitCount = TotalBitCount & RemainderFilter;
 
             for (var Group = 0; Group < FullGroupCount; Group++)
@@ -211,7 +210,7 @@ namespace Zion
             return (Count + RemainderFilter) >> BinaryGroupSize;
         }
         #endregion
-        
+
         #region PublicMethods
         public int GetByteCount()
         {
@@ -262,8 +261,8 @@ namespace Zion
 
         public int IndexOf(bool Item)
         {
-            var BitCount = Length;
-            var FullGroupCount = BitCount >> BinaryGroupSize;
+            var BitCount          = Length;
+            var FullGroupCount    = BitCount >> BinaryGroupSize;
             var RemainderBitCount = BitCount & RemainderFilter;
 
             for (var Group = 0; Group < FullGroupCount; Group++)
@@ -324,16 +323,16 @@ namespace Zion
             var EndBit = Start + Count;
 
             var FirstGroupIndex = Start >> BinaryGroupSize;
-            var LastGroupIndex = (EndBit - 1) >> BinaryGroupSize;
-            var FirstBitOffset = Start & RemainderFilter;
-            var LastBitCount = EndBit & RemainderFilter;
+            var LastGroupIndex  = (EndBit - 1) >> BinaryGroupSize;
+            var FirstBitOffset  = Start & RemainderFilter;
+            var LastBitCount    = EndBit & RemainderFilter;
 
             var FirstMask = ~0UL << FirstBitOffset;
-            var LastMask = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
+            var LastMask  = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
 
             if (FirstGroupIndex == LastGroupIndex)
             {
-                var Mask = FirstMask & LastMask;
+                var Mask    = FirstMask & LastMask;
                 var Current = Bits[FirstGroupIndex] & Mask;
 
                 return Target ? Current != 0 : Current != Mask;
@@ -392,12 +391,12 @@ namespace Zion
             var EndBit = Start + Count;
 
             var FirstGroupIndex = Start >> BinaryGroupSize;
-            var LastGroupIndex = (EndBit - 1) >> BinaryGroupSize;
-            var FirstBitOffset = Start & RemainderFilter;
-            var LastBitCount = EndBit & RemainderFilter;
+            var LastGroupIndex  = (EndBit - 1) >> BinaryGroupSize;
+            var FirstBitOffset  = Start & RemainderFilter;
+            var LastBitCount    = EndBit & RemainderFilter;
 
             var FirstMask = ~0UL << FirstBitOffset;
-            var LastMask = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
+            var LastMask  = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
 
             if (FirstGroupIndex == LastGroupIndex)
             {
@@ -474,22 +473,22 @@ namespace Zion
             var EndBit = Start + Count;
 
             var FirstGroupIndex = Start >> BinaryGroupSize;
-            var LastGroupIndex = (EndBit - 1) >> BinaryGroupSize;
-            var FirstBitOffset = Start & RemainderFilter;
-            var LastBitCount = EndBit & RemainderFilter;
+            var LastGroupIndex  = (EndBit - 1) >> BinaryGroupSize;
+            var FirstBitOffset  = Start & RemainderFilter;
+            var LastBitCount    = EndBit & RemainderFilter;
 
             var FirstMask = ~0UL << FirstBitOffset;
-            var LastMask = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
+            var LastMask  = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
 
-            var BestStart = -1;
-            var BestLength = Int32.MaxValue;
+            var BestStart  = -1;
+            var BestLength = int.MaxValue;
 
-            var CurrentStart = -1;
+            var CurrentStart  = -1;
             var CurrentLength = 0;
 
             for (var GroupIndex = FirstGroupIndex; GroupIndex <= LastGroupIndex; GroupIndex++)
             {
-                if (BestLength != Int32.MaxValue)
+                if (BestLength != int.MaxValue)
                 {
                     var RemainingBitCount = EndBit - (GroupIndex << BinaryGroupSize);
                     if (RemainingBitCount < BestLength)
@@ -524,7 +523,7 @@ namespace Zion
                         if (CurrentLength >= BitCount && CurrentLength < BestLength)
                         {
                             BestLength = CurrentLength;
-                            BestStart = CurrentStart;
+                            BestStart  = CurrentStart;
 
                             if (BestLength == BitCount)
                             {
@@ -534,7 +533,7 @@ namespace Zion
                         }
 
                         CurrentLength = 0;
-                        CurrentStart = -1;
+                        CurrentStart  = -1;
                     }
 
                     continue;
@@ -552,7 +551,7 @@ namespace Zion
                     if (CurrentLength >= BitCount && CurrentLength < BestLength)
                     {
                         BestLength = CurrentLength;
-                        BestStart = CurrentStart;
+                        BestStart  = CurrentStart;
 
                         if (BestLength == BitCount)
                         {
@@ -569,7 +568,7 @@ namespace Zion
                 while (Remaining != 0UL)
                 {
                     var SeriesOffset = BitOperations.TrailingZeroCount(Remaining);
-                    var Shifted = Remaining >> SeriesOffset;
+                    var Shifted      = Remaining >> SeriesOffset;
 
                     var SeriesLength = BitOperations.LeadingZeroCount(~Shifted);
                     if (SeriesLength == 0)
@@ -583,14 +582,14 @@ namespace Zion
                     }
                     else
                     {
-                        CurrentStart = GroupStartBit + SeriesOffset;
+                        CurrentStart  = GroupStartBit + SeriesOffset;
                         CurrentLength = SeriesLength;
                     }
 
                     if (CurrentLength >= BitCount && CurrentLength < BestLength)
                     {
                         BestLength = CurrentLength;
-                        BestStart = CurrentStart;
+                        BestStart  = CurrentStart;
 
                         if (BestLength == BitCount)
                         {
@@ -608,7 +607,7 @@ namespace Zion
                     if (CurrentLength >= BitCount && CurrentLength < BestLength)
                     {
                         BestLength = CurrentLength;
-                        BestStart = CurrentStart;
+                        BestStart  = CurrentStart;
 
                         if (BestLength == BitCount)
                         {
@@ -618,14 +617,14 @@ namespace Zion
                     }
 
                     CurrentLength = 0;
-                    CurrentStart = -1;
+                    CurrentStart  = -1;
                 }
             }
 
             if (CurrentLength >= BitCount && CurrentLength < BestLength)
             {
                 BestLength = CurrentLength;
-                BestStart = CurrentStart;
+                BestStart  = CurrentStart;
             }
 
             if (BestStart != -1)
@@ -671,14 +670,14 @@ namespace Zion
             var EndBit = Start + Count;
 
             var FirstGroupIndex = Start >> BinaryGroupSize;
-            var LastGroupIndex = (EndBit - 1) >> BinaryGroupSize;
-            var FirstBitOffset = Start & RemainderFilter;
-            var LastBitCount = EndBit & RemainderFilter;
+            var LastGroupIndex  = (EndBit - 1) >> BinaryGroupSize;
+            var FirstBitOffset  = Start & RemainderFilter;
+            var LastBitCount    = EndBit & RemainderFilter;
 
             var FirstMask = ~0UL << FirstBitOffset;
-            var LastMask = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
+            var LastMask  = LastBitCount == 0 ? ~0UL : (1UL << LastBitCount) - 1;
 
-            var CurrentStart = -1;
+            var CurrentStart  = -1;
             var CurrentLength = 0;
 
             for (var GroupIndex = FirstGroupIndex; GroupIndex <= LastGroupIndex; GroupIndex++)
@@ -704,7 +703,7 @@ namespace Zion
                 if (Word == 0UL)
                 {
                     CurrentLength = 0;
-                    CurrentStart = -1;
+                    CurrentStart  = -1;
                     continue;
                 }
 
@@ -729,7 +728,7 @@ namespace Zion
                 while (Remaining != 0UL)
                 {
                     var SeriesOffset = BitOperations.TrailingZeroCount(Remaining);
-                    var Shifted = Remaining >> SeriesOffset;
+                    var Shifted      = Remaining >> SeriesOffset;
                     var SeriesLength = BitOperations.LeadingZeroCount(~Shifted);
                     if (SeriesLength == 0)
                     {
@@ -742,7 +741,7 @@ namespace Zion
                     }
                     else
                     {
-                        CurrentStart = GroupStartBit + SeriesOffset;
+                        CurrentStart  = GroupStartBit + SeriesOffset;
                         CurrentLength = SeriesLength;
                     }
 
@@ -759,7 +758,7 @@ namespace Zion
                 if (Word >> (GroupSize - 1) == 0UL)
                 {
                     CurrentLength = 0;
-                    CurrentStart = -1;
+                    CurrentStart  = -1;
                 }
             }
 
@@ -797,7 +796,7 @@ namespace Zion
             Length = Buffer.Count;
 
             var GroupCount = GetGroupCount(Length);
-            var Words = new ulong[GroupCount];
+            var Words      = new ulong[GroupCount];
 
             var Index = 0;
             foreach (var Bit in Buffer)
@@ -825,12 +824,12 @@ namespace Zion
         {
             if (String is null)
             {
-                Data = default!;
+                Data  = default!;
                 Count = default!;
                 return false;
             }
 
-            Data = new List<ulong>();
+            Data  = new List<ulong>();
             Count = 0;
 
             var Current = 0UL;
@@ -843,7 +842,7 @@ namespace Zion
                 }
                 else if (Character != '0')
                 {
-                    Data = default!;
+                    Data  = default!;
                     Count = default!;
                     return false;
                 }

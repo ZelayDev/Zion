@@ -25,7 +25,7 @@ namespace Zion
             }
 
             var FirstGroup = UsedGroups;
-            var LastGroup = FirstGroup + GroupCount;
+            var LastGroup  = FirstGroup + GroupCount;
 
             EnsureCapacity(LastGroup);
             Bitmap.Fill(FirstGroup, GroupCount, true);
@@ -36,10 +36,10 @@ namespace Zion
 
         public Segment Expand(Segment Area, int Capacity)
         {
-            var Start = Area.Start >> BinaryGroupSize;
+            var Start     = Area.Start >> BinaryGroupSize;
             var OldLength = GetGroupCount(Area.End) - Start;
             var NewLength = GetGroupCount(Area.Start + Capacity) - Start;
-            var Extra = NewLength - OldLength;
+            var Extra     = NewLength - OldLength;
 
             var TailStart = GetGroupCount(Area.End);
 
@@ -57,7 +57,7 @@ namespace Zion
 
         public Segment Trim(Segment Area, int Capacity)
         {
-            var Start = Area.Start << BinaryGroupSize;
+            var Start     = Area.Start << BinaryGroupSize;
             var OldLength = GetGroupCount(Area.End) - Start;
             var NewLength = GetItemCount(Area.Start + Capacity) - Start;
 
@@ -75,7 +75,7 @@ namespace Zion
 
         public void Release(Segment Area)
         {
-            var Start = Area.Start >> BinaryGroupSize;
+            var Start  = Area.Start >> BinaryGroupSize;
             var Length = GetGroupCount(Area.End) - Start;
 
             if (Start + Length == UsedGroups)
@@ -96,7 +96,7 @@ namespace Zion
         private void EnsureCapacity(int GroupCount)
         {
             const int BinaryGroupInChunk = Arena<byte>.BinaryChunkSize - BinaryGroupSize;
-            const int GroupInChunk = 1 << BinaryGroupInChunk;
+            const int GroupInChunk       = 1 << BinaryGroupInChunk;
 
             var RoundedGroups = (GroupCount + GroupInChunk - 1) & ~(GroupInChunk - 1);
 

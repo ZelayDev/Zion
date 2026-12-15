@@ -30,9 +30,9 @@ namespace Zion
 
         public Arena(int Capacity, IFreeAreaStore Store)
         {
-            Collections = new HashSet<ArenaCollection<T>>(ReferenceEqualityComparer.Instance);
+            Collections   = new HashSet<ArenaCollection<T>>(ReferenceEqualityComparer.Instance);
             FreeAreaStore = Store.NotNull();
-            Chunks = GetChunks(Capacity);
+            Chunks        = GetChunks(Capacity);
         }
         #endregion
 
@@ -109,7 +109,7 @@ namespace Zion
             CheckCollection(Collection);
 
             var Bridge = Collection.GetBridge();
-            var Area = Bridge.GetArea();
+            var Area   = Bridge.GetArea();
 
             if (Area.Length >= Capacity)
             {
@@ -128,7 +128,7 @@ namespace Zion
             CheckCollection(Collection);
 
             var Bridge = Collection.GetBridge();
-            var Area = Bridge.GetArea();
+            var Area   = Bridge.GetArea();
 
             if (Capacity >= Area.Length)
             {
@@ -150,7 +150,7 @@ namespace Zion
             CheckCollection(Collection);
 
             var Bridge = Collection.GetBridge();
-            var Area = Bridge.GetArea();
+            var Area   = Bridge.GetArea();
 
             Bridge.Clear();
             FreeAreaStore.Release(Area);
@@ -184,7 +184,7 @@ namespace Zion
         private static T[][] GetChunks(int Capacity)
         {
             var ChunkCount = GetChunkCount(Capacity);
-            var Chunks = new T[ChunkCount][];
+            var Chunks     = new T[ChunkCount][];
 
             for (var i = 0; i < ChunkCount; i++)
             {

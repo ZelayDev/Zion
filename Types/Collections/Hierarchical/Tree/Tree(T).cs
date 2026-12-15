@@ -6,7 +6,7 @@ using Zion.Serialization;
 namespace Zion
 {
     [Serializable]
-    public class Tree<T> : IList<Tree<T>>, IBinarySerializable<Tree<T>, T>, IColorText
+    public class Tree<T> : IList<Tree<T>>, IBinarySerializable<Tree<T>, T>
     {
         #region Data
         [JsonPropertyName("Value") ] public  T             Value  { get; set; }
@@ -85,18 +85,6 @@ namespace Zion
             return Result.ToString().TrimEnd();
         }
 
-        public string ToColorString()
-        {
-            return ToColorString(new RGBColor(67, 211, 224));
-        }
-
-        public string ToColorString(RGBColor LineColor)
-        {
-            StringBuilder Result = new StringBuilder();
-            BuildTreeColorString(Result, string.Empty, true, LineColor);
-            return Result.ToString().TrimEnd();
-        }
-
         private void BuildTreeString(StringBuilder Builder, string Prefix, bool IsLast)
         {
             Builder.Append(Prefix);
@@ -119,30 +107,6 @@ namespace Zion
                 Childs[i].BuildTreeString(Builder, Prefix, LastChild);
             }
         }
-
-        private void BuildTreeColorString(StringBuilder Builder, string Prefix, bool IsLast, RGBColor LineColor)
-        {
-            Builder.Append(Prefix);
-
-            if (!IsRoot)
-            {
-                Builder.Append(IsLast ? new ColorText("└──", LineColor).ToString() : new ColorText("├──", LineColor));
-            }
-
-            Builder.AppendLine(Value?.ToString());
-
-            if (!IsRoot)
-            {
-                Prefix += IsLast ? "   " : new ColorText("│  ", LineColor);
-            }
-
-            for (int i = 0; i < Childs.Count; i++)
-            {
-                bool LastChild = i == Childs.Count - 1;
-                Childs[i].BuildTreeColorString(Builder, Prefix, LastChild, LineColor);
-            }
-        }
-
         #endregion
 
         #region Childs

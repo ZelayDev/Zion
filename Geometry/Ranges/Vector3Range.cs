@@ -4,8 +4,7 @@ using Zion.Serialization;
 namespace Zion.Geometry
 {
     [Serializable]
-    public readonly struct Vector3Range : IBinarySerializable<Vector3Range>, IRange<Vector3>,
-        IEqualityComparer<Vector3Range>
+    public readonly struct Vector3Range : IBinarySerializable<Vector3Range>, IRange<Vector3>, IEqualityComparer<Vector3Range>, IEquatable<Vector3Range>
     {
         public Vector3 Start { get; }
         public Vector3 End   { get; }
@@ -34,6 +33,21 @@ namespace Zion.Geometry
         {
             return Object is Vector3Range Range && this == Range;
         }
+        
+        public int GetHashCode(Vector3Range Object)
+        {
+            return Object.GetHashCode();
+        }
+        
+        public bool Equals(Vector3Range A, Vector3Range B)
+        {
+            return A == B;
+        }
+        
+        public bool Equals(Vector3Range Other)
+        {
+            return Start.Equals(Other.Start) && End.Equals(Other.End);
+        }
 
 
         public static bool operator ==(Vector3Range A, Vector3Range B)
@@ -44,17 +58,6 @@ namespace Zion.Geometry
         public static bool operator !=(Vector3Range A, Vector3Range B)
         {
             return A.Start != B.Start || A.End != B.End;
-        }
-
-
-        public bool Equals(Vector3Range A, Vector3Range B)
-        {
-            return A == B;
-        }
-
-        public int GetHashCode(Vector3Range Object)
-        {
-            return Object.GetHashCode();
         }
 
 

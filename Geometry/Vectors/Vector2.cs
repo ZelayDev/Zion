@@ -1,7 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
-using Zion.ADF;
 using Zion.Serialization;
 
 namespace Zion.Geometry
@@ -338,7 +337,7 @@ namespace Zion.Geometry
 
         public static Vector2 Sign(in Vector2 Value)
         {
-            return new Vector2(Single.Sign(Value.X), Single.Sign(Value.Y));
+            return new Vector2(float.Sign(Value.X), float.Sign(Value.Y));
         }
 
 
@@ -407,12 +406,12 @@ namespace Zion.Geometry
 
         public static bool IsPositive(in Vector2 Value)
         {
-            return Single.IsPositive(Value.X) && Single.IsPositive(Value.Y);
+            return float.IsPositive(Value.X) && float.IsPositive(Value.Y);
         }
 
         public static bool IsNegative(in Vector2 Value)
         {
-            return Single.IsNegative(Value.X) || Single.IsNegative(Value.Y);
+            return float.IsNegative(Value.X) || float.IsNegative(Value.Y);
         }
         #endregion
         #endregion

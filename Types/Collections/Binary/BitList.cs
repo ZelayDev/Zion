@@ -21,16 +21,16 @@ namespace Zion
             ArgumentOutOfRangeException.ThrowIfNegative(Count);
 
             var GroupCount = GetGroupCount(Count);
-            var Buffer = Data.ToArray();
+            var Buffer     = Data.ToArray();
 
             if (Buffer.Length < GroupCount)
             {
-                System.Array.Resize(ref Buffer, GroupCount);
+                Array.Resize(ref Buffer, GroupCount);
             }
 
             MaskRemainder(Buffer, Count);
 
-            Bits = Buffer;
+            Bits       = Buffer;
             this.Count = Count;
         }
 
@@ -66,7 +66,7 @@ namespace Zion
             else
             {
                 var Copy = new ulong[GroupCount];
-                System.Array.Copy(Bits, Copy, GroupCount);
+                Array.Copy(Bits, Copy, GroupCount);
                 MaskRemainder(Copy, Count);
                 this.Bits = Copy;
             }
@@ -104,22 +104,22 @@ namespace Zion
                 return;
             }
 
-            var OldCount = Count;
-            var LastGroup = (OldCount - 1) >> BinaryGroupSize;
+            var OldCount    = Count;
+            var LastGroup   = (OldCount - 1) >> BinaryGroupSize;
             var InsertGroup = Index >> BinaryGroupSize;
-            var InsertBit = Index & RemainderFilter;
+            var InsertBit   = Index & RemainderFilter;
 
             var CarryIn = Item;
 
             for (var Group = InsertGroup; Group <= LastGroup; Group++)
             {
                 var StartBit = Group == InsertGroup ? InsertBit : 0;
-                var EndBit = Group == LastGroup ? (OldCount - 1) & RemainderFilter : RemainderFilter;
+                var EndBit   = Group == LastGroup ? (OldCount - 1) & RemainderFilter : RemainderFilter;
 
-                var Word = Bits[Group];
+                var Word    = Bits[Group];
                 var Shifted = ShiftLeftInRange(Word, StartBit, EndBit, CarryIn, out var CarryOut);
                 Bits[Group] = Shifted;
-                CarryIn = CarryOut;
+                CarryIn     = CarryOut;
             }
 
             Count = OldCount + 1;
@@ -132,28 +132,28 @@ namespace Zion
                 throw new ArgumentOutOfRangeException(nameof(Index), $"Index(={Index}) out of range [0..{Count})");
             }
 
-            var OldCount = Count;
-            var LastGroup = (OldCount - 1) >> BinaryGroupSize;
+            var OldCount    = Count;
+            var LastGroup   = (OldCount - 1) >> BinaryGroupSize;
             var RemoveGroup = Index >> BinaryGroupSize;
-            var RemoveBit = Index & RemainderFilter;
+            var RemoveBit   = Index & RemainderFilter;
 
             var CarryIn = false;
 
             for (var Group = LastGroup; Group >= RemoveGroup; Group--)
             {
                 var StartBit = Group == RemoveGroup ? RemoveBit : 0;
-                var EndBit = Group == LastGroup ? (OldCount - 1) & RemainderFilter : RemainderFilter;
+                var EndBit   = Group == LastGroup ? (OldCount - 1) & RemainderFilter : RemainderFilter;
 
-                var Word = Bits[Group];
+                var Word    = Bits[Group];
                 var Shifted = ShiftRightInRange(Word, StartBit, EndBit, CarryIn, out var CarryOut);
                 Bits[Group] = Shifted;
-                CarryIn = CarryOut;
+                CarryIn     = CarryOut;
             }
 
             Count = OldCount - 1;
 
             var ClearGroup = Count >> BinaryGroupSize;
-            var ClearBit = Count & RemainderFilter;
+            var ClearBit   = Count & RemainderFilter;
             Bits[ClearGroup] = Bits[ClearGroup].SetBit(ClearBit, false);
         }
 
@@ -169,7 +169,7 @@ namespace Zion
 
             return false;
         }
-        
+
         public void CopyTo(bool[] Array, int ArrayIndex)
         {
             ArgumentNullException.ThrowIfNull(Array);
@@ -188,8 +188,8 @@ namespace Zion
         public BitList Clone()
         {
             var Copy = new ulong[Bits.Length];
-            System.Array.Copy(Bits, Copy, Bits.Length);
-            return new BitList(Count, Copy, TakeOwnership: true);
+            Array.Copy(Bits, Copy, Bits.Length);
+            return new BitList(Count, Copy, true);
         }
 
         public void EnsureCapacity(int Capacity)
@@ -200,15 +200,15 @@ namespace Zion
             }
 
             var GroupCount = GetGroupCount(Capacity);
-            var NewData = new ulong[GroupCount];
-            System.Array.Copy(Bits, NewData, Math.Min(Bits.Length, GroupCount));
+            var NewData    = new ulong[GroupCount];
+            Array.Copy(Bits, NewData, Math.Min(Bits.Length, GroupCount));
             Bits = NewData;
         }
 
         public BitArray ToBitArray()
         {
             var Copy = new ulong[Bits.Length];
-            System.Array.Copy(Bits, Copy, Bits.Length);
+            Array.Copy(Bits, Copy, Bits.Length);
             return new BitArray(Copy, Count);
         }
         #endregion
@@ -230,14 +230,14 @@ namespace Zion
             ArgumentOutOfRangeException.ThrowIfNegative(Count);
 
             var GroupCount = GetGroupCount(Count);
-            var Buffer = new ulong[GroupCount];
+            var Buffer     = new ulong[GroupCount];
 
             for (var Group = 0; Group < GroupCount; Group++)
             {
                 Buffer[Group] = Reader.ReadUInt64();
             }
 
-            return new BitList(Count, Buffer, TakeOwnership: true);
+            return new BitList(Count, Buffer, true);
         }
         #endregion
 
@@ -283,7 +283,7 @@ namespace Zion
                 ? 0UL
                 : ((1UL << (Width - 1)) - 1) << StartBit;
 
-            var Shifted = (Value & LowerMask) << 1;
+            var Shifted   = (Value & LowerMask) << 1;
             var Preserved = Value & ~RangeMask;
 
             CarryOut = (Value & (1UL << EndBit)) != 0;
@@ -309,7 +309,7 @@ namespace Zion
                 ? 0UL
                 : ((1UL << (Width - 1)) - 1) << (StartBit + 1);
 
-            var Shifted = (Value & UpperMask) >> 1;
+            var Shifted   = (Value & UpperMask) >> 1;
             var Preserved = Value & ~RangeMask;
 
             CarryOut = (Value & (1UL << StartBit)) != 0;

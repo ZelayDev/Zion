@@ -3,8 +3,7 @@
     public sealed class Reference<T>
     {
         public T Value;
-
-
+        
         public Reference()
         {
             Value = default!;

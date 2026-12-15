@@ -4,7 +4,7 @@ using Zion.Serialization;
 namespace Zion.Geometry
 {
     [Serializable]
-    public readonly struct Vector2Range : IBinarySerializable<Vector2Range>, IRange<Vector2>, IEqualityComparer<Vector2Range>
+    public readonly struct Vector2Range : IBinarySerializable<Vector2Range>, IRange<Vector2>, IEquatable<Vector2Range>
     {
         public int BinarySize => 16;
 
@@ -34,6 +34,16 @@ namespace Zion.Geometry
         {
             return Object is Vector2Range Range && this == Range;
         }
+        
+        public int GetHashCode(Vector2Range Object)
+        {
+            return Object.GetHashCode();
+        }
+        
+        public bool Equals(Vector2Range Other)
+        {
+            return Start.Equals(Other.Start) && End.Equals(Other.End);
+        }
 
 
         public static bool operator ==(Vector2Range A, Vector2Range B)
@@ -44,17 +54,6 @@ namespace Zion.Geometry
         public static bool operator !=(Vector2Range A, Vector2Range B)
         {
             return A.Start != B.Start || A.End != B.End;
-        }
-
-
-        public bool Equals(Vector2Range A, Vector2Range B)
-        {
-            return A == B;
-        }
-
-        public int GetHashCode(Vector2Range Object)
-        {
-            return Object.GetHashCode();
         }
 
 

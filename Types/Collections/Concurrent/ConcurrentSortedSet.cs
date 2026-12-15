@@ -126,7 +126,7 @@ namespace Zion
             return new Enumerator(this);
         }
 
-        public struct Enumerator : IEnumerator<T>, IDisposable
+        public struct Enumerator : IEnumerator<T>
         {
             private readonly ConcurrentSortedSet<T>  Parent;
             private          SortedSet<T>.Enumerator NativeEnumerator;

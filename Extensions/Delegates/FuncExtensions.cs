@@ -38,104 +38,88 @@
 
         public static Func<T1, bool> Not<T1>(this Func<T1, bool> Function)
         {
-            return T1 => !Function(T1);
+            return Item => !Function(Item);
         }
 
         public static Func<T1, T2, bool> Not<T1, T2>(this Func<T1, T2, bool> Function)
         {
-            return (T1, T2) => !Function(T1, T2);
+            return (Item1, Item2) => !Function(Item1, Item2);
         }
 
         public static Func<T1, T2, T3, bool> Not<T1, T2, T3>(this Func<T1, T2, T3, bool> Function)
         {
-            return (T1, T2, T3) => !Function(T1, T2, T3);
+            return (Item1, Item2, Item3) => !Function(Item1, Item2, Item3);
         }
 
         public static Func<T1, T2, T3, T4, bool> Not<T1, T2, T3, T4>(this Func<T1, T2, T3, T4, bool> Function)
         {
-            return (T1, T2, T3, T4) => !Function(T1, T2, T3, T4);
+            return (Item1, Item2, Item3, Item4) => !Function(Item1, Item2, Item3, Item4);
         }
 
-        public static Func<T1, T2, T3, T4, T5, bool> Not<T1, T2, T3, T4, T5>(
-            this Func<T1, T2, T3, T4, T5, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, bool> Not<T1, T2, T3, T4, T5>(this Func<T1, T2, T3, T4, T5, bool> Function)
         {
-            return (T1, T2, T3, T4, T5) => !Function(T1, T2, T3, T4, T5);
+            return (Item1, Item2, Item3, Item4, Item5) => !Function(Item1, Item2, Item3, Item4, Item5);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, bool> Not<T1, T2, T3, T4, T5, T6>(
-            this Func<T1, T2, T3, T4, T5, T6, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, bool> Not<T1, T2, T3, T4, T5, T6>(this Func<T1, T2, T3, T4, T5, T6, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6) => !Function(T1, T2, T3, T4, T5, T6);
+            return (Item1, Item2, Item3, Item4, Item5, Item6) => !Function(Item1, Item2, Item3, Item4, Item5, Item6);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, bool> Not<T1, T2, T3, T4, T5, T6, T7>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, bool> Not<T1, T2, T3, T4, T5, T6, T7>(this Func<T1, T2, T3, T4, T5, T6, T7, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7) => !Function(T1, T2, T3, T4, T5, T6, T7);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7) => !Function(Item1, Item2, Item3, Item4, Item5, Item6, Item7);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, T8, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8>(this Func<T1, T2, T3, T4, T5, T6, T7, T8, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8) => !Function(T1, T2, T3, T4, T5, T6, T7, T8);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8) => !Function(Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9>(this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9) => !Function(T1, T2, T3, T4, T5, T6, T7, T8, T9);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9) => !Function(Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>(this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10) => !Function(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10) => !Function(Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9,
-            T10, T11>(this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11>(this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11) =>
-                !Function(T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10, Item11) =>
+                !Function(Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10, Item11);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8,
-            T9, T10, T11, T12>(this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12>(this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12) => !Function(T1, T2, T3, T4, T5, T6, T7, T8, T9,
-                T10, T11, T12);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10, Item11, Item12) => !Function(Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9,
+                Item10, Item11, Item12);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, bool> Not<T1, T2, T3, T4, T5, T6, T7,
-            T8, T9, T10, T11, T12, T13>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13>( this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13) => !Function(T1, T2, T3, T4, T5, T6, T7, T8,
-                T9, T10, T11, T12, T13);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10, Item11, Item12, Item13) => !Function(Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8,
+                Item9, Item10, Item11, Item12, Item13);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, bool> Not<T1, T2, T3, T4, T5,
-            T6, T7, T8, T9, T10, T11, T12, T13, T14>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14>( this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14) => !Function(T1, T2, T3, T4, T5, T6,
-                T7, T8, T9, T10, T11, T12, T13, T14);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10, Item11, Item12, Item13, Item14) => !Function(Item1, Item2, Item3, Item4, Item5, Item6,
+                Item7, Item8, Item9, Item10, Item11, Item12, Item13, Item14);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, bool> Not<T1, T2, T3, T4,
-            T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15>( this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15) => !Function(T1, T2, T3, T4, T5,
-                T6, T7, T8, T9, T10, T11, T12, T13, T14, T15);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10, Item11, Item12, Item13, Item14, Item15) => !Function(Item1, Item2, Item3, Item4, Item5,
+                Item6, Item7, Item8, Item9, Item10, Item11, Item12, Item13, Item14, Item15);
         }
 
-        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, bool> Not<T1, T2, T3,
-            T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>(
-            this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, bool> Function)
+        public static Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, bool> Not<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16>( this Func<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, bool> Function)
         {
-            return (T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16) => !Function(T1, T2, T3, T4,
-                T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16);
+            return (Item1, Item2, Item3, Item4, Item5, Item6, Item7, Item8, Item9, Item10, Item11, Item12, Item13, Item14, Item15, Item16) => !Function(Item1, Item2, Item3, Item4,
+                Item5, Item6, Item7, Item8, Item9, Item10, Item11, Item12, Item13, Item14, Item15, Item16);
         }
     }
 }

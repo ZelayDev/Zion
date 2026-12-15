@@ -1,5 +1,4 @@
 ﻿using System.Buffers;
-using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
@@ -49,9 +48,8 @@ namespace Zion
         public override int GetHashCode()
         {
             return Region.GetHashCode();
-        } 
-        
-        
+        }
+
         public bool Equals(ArenaSpan<T> Other)
         {
             return Region.Equals(Other.Region);
@@ -86,7 +84,7 @@ namespace Zion
         {
             Comparer ??= Comparer<T>.Default;
 
-            var Region = this.Region;
+            var Region     = this.Region;
             var ChunkCount = Region.GetChunkCount();
 
             switch (ChunkCount)
@@ -100,7 +98,7 @@ namespace Zion
 
                 default:
                     //Optimize
-                    var Buffer = ArrayPool<T>.Shared.Rent(Region.Length);
+                    var Buffer     = ArrayPool<T>.Shared.Rent(Region.Length);
                     var BufferSpan = Buffer.AsSpan(0, Region.Length);
 
                     CopyTo(BufferSpan);
@@ -114,7 +112,7 @@ namespace Zion
 
         public void Reverse()
         {
-            var Region = this.Region;
+            var Region     = this.Region;
             var ChunkCount = Region.GetChunkCount();
 
             if (ChunkCount <= 0)
@@ -129,22 +127,22 @@ namespace Zion
             }
 
             var FirstChunk = Arena<T>.GetChunkIndex(Region.Start);
-            var LastChunk = Arena<T>.GetChunkIndex(Region.Start + Region.Length - 1);
+            var LastChunk  = Arena<T>.GetChunkIndex(Region.Start + Region.Length - 1);
 
-            var LeftChunkIndex = FirstChunk;
+            var LeftChunkIndex  = FirstChunk;
             var RightChunkIndex = LastChunk;
 
             var LeftChunkOffset = Arena<T>.GetLocalIndex(Region.Start);
-            var RightChunkEnd = Arena<T>.GetLocalIndex(Region.Start + Region.Length - 1) + 1;
+            var RightChunkEnd   = Arena<T>.GetLocalIndex(Region.Start + Region.Length - 1) + 1;
 
             while (LeftChunkIndex < RightChunkIndex)
             {
-                var LeftSpan = Region.Chunks[LeftChunkIndex].AsSpan(LeftChunkOffset);
+                var LeftSpan  = Region.Chunks[LeftChunkIndex].AsSpan(LeftChunkOffset);
                 var RightSpan = Region.Chunks[RightChunkIndex].AsSpan(0, RightChunkEnd);
 
                 var Min = Math.Min(LeftSpan.Length, RightSpan.Length);
 
-                var LeftPart = LeftSpan.Slice(0, Min);
+                var LeftPart  = LeftSpan.Slice(0, Min);
                 var RightPart = RightSpan.Slice(RightSpan.Length - Min, Min);
 
                 for (var i = 0; i < Min; i++)
@@ -230,7 +228,7 @@ namespace Zion
         {
             Comparer ??= Comparer<T>.Default;
 
-            var Low = 0;
+            var Low  = 0;
             var High = Length - 1;
 
             while (Low <= High)
@@ -418,7 +416,7 @@ namespace Zion
             }
 
             var SourceRegion = Region;
-            var DestRegion = Destination.Region;
+            var DestRegion   = Destination.Region;
 
             if (SourceRegion.Length > DestRegion.Length)
             {
@@ -455,17 +453,17 @@ namespace Zion
         private static void CopyForward(ArenaRegion<T> Source, ArenaRegion<T> Destination)
         {
             var SourceChunkIndex = Arena<T>.GetChunkIndex(Source.Start);
-            var DestChunkIndex = Arena<T>.GetChunkIndex(Destination.Start);
+            var DestChunkIndex   = Arena<T>.GetChunkIndex(Destination.Start);
 
             var SourceChunkOffset = Arena<T>.GetLocalIndex(Source.Start);
-            var DestChunkOffset = Arena<T>.GetLocalIndex(Destination.Start);
+            var DestChunkOffset   = Arena<T>.GetLocalIndex(Destination.Start);
 
             var Remaining = Source.Length;
 
             while (Remaining > 0)
             {
                 var SourceSpan = Source.Chunks[SourceChunkIndex].AsSpan(SourceChunkOffset);
-                var DestSpan = Destination.Chunks[DestChunkIndex].AsSpan(DestChunkOffset);
+                var DestSpan   = Destination.Chunks[DestChunkIndex].AsSpan(DestChunkOffset);
 
                 var Min = Math.Min(SourceSpan.Length, Remaining);
 
@@ -498,17 +496,17 @@ namespace Zion
         private static void CopyBackward(ArenaRegion<T> Source, ArenaRegion<T> Destination)
         {
             var SourceChunkIndex = Arena<T>.GetChunkIndex(Source.Start + Source.Length - 1);
-            var DestChunkIndex = Arena<T>.GetChunkIndex(Destination.Start + Destination.Length - 1);
+            var DestChunkIndex   = Arena<T>.GetChunkIndex(Destination.Start + Destination.Length - 1);
 
             var SourceChunkEnd = Arena<T>.GetLocalIndex(Source.Start + Source.Length - 1) + 1;
-            var DestChunkEnd = Arena<T>.GetLocalIndex(Destination.Start + Destination.Length - 1) + 1;
+            var DestChunkEnd   = Arena<T>.GetLocalIndex(Destination.Start + Destination.Length - 1) + 1;
 
             var Remaining = Source.Length;
 
             while (Remaining > 0)
             {
                 var SourceSpan = Source.Chunks[SourceChunkIndex].AsSpan(0, SourceChunkEnd);
-                var DestSpan = Destination.Chunks[DestChunkIndex].AsSpan(0, DestChunkEnd);
+                var DestSpan   = Destination.Chunks[DestChunkIndex].AsSpan(0, DestChunkEnd);
 
                 var Min = Math.Min(SourceSpan.Length, Remaining);
 
@@ -579,7 +577,7 @@ namespace Zion
                 Index += Chunk.Length;
             }
         }
-        
+
         internal void CopyFrom(ReadOnlySpan<T> Source)
         {
             if (Source.Length > Length)

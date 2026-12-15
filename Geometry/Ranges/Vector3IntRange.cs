@@ -4,8 +4,7 @@ using Zion.Serialization;
 namespace Zion.Geometry
 {
     [Serializable]
-    public readonly struct Vector3IntRange : IBinarySerializable<Vector3IntRange>, IRange<Vector3Int>,
-        IEqualityComparer<Vector3IntRange>
+    public readonly struct Vector3IntRange : IBinarySerializable<Vector3IntRange>, IRange<Vector3Int>, IEqualityComparer<Vector3IntRange>, IEquatable<Vector3IntRange>
     {
         public int BinarySize => 24;
 
@@ -35,6 +34,11 @@ namespace Zion.Geometry
         public override bool Equals([NotNullWhen(true)] object? Object)
         {
             return Object is Vector3IntRange Range && this == Range;
+        }
+        
+        public bool Equals(Vector3IntRange Other)
+        {
+            return Start.Equals(Other.Start) && End.Equals(Other.End);
         }
 
 
