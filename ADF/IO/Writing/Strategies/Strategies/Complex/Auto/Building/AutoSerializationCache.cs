@@ -1,9 +1,12 @@
-﻿namespace Zion.ADF
+﻿using System.Reflection;
+
+namespace Zion.ADF
 {
     internal static class AutoSerializationCache
     {
         private static readonly Dictionary<Type, object> Cache = new();
-
+        private static readonly Dictionary<Type, MethodInfo> WriteMethodCache = new();
+        
 
         public static AutoType<T> GetOrAdd<T>(ADFWritingContext Context, Type Type)
         {
@@ -20,6 +23,11 @@
             var Created = AutoSerializerBuilder<T>.Create(Context, Type);
             Cache.Add(Type, Created);
             return Created;
+        }
+
+        public static MethodInfo GetOrAddWriteMethod(Type Type, Func<Type, MethodInfo> Fabric)
+        {
+            return WriteMethodCache.GetOrAdd(Type, Fabric);
         }
     }
 }

@@ -6,8 +6,6 @@ namespace Zion.ADF
 {
     internal static class AutoSerializerBuilder<T>
     {
-        private static readonly Dictionary<Type, MethodInfo> WriteMethodCache = new();
-
         private const BindingFlags Flags = BindingFlags.Public
             | BindingFlags.NonPublic
             | BindingFlags.Instance
@@ -101,7 +99,7 @@ namespace Zion.ADF
 
         private static MethodInfo GetWriteMethod(Type Type)
         {
-            return WriteMethodCache.GetOrAdd(Type, GetNewWriteMethod);
+            return AutoSerializationCache.GetOrAddWriteMethod(Type, GetNewWriteMethod);
         }
 
         private static MethodInfo GetNewWriteMethod(Type Type)

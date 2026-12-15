@@ -1,4 +1,8 @@
-﻿namespace Zion.ADF
+﻿using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using Trace = Zion.Diagnostics.Trace;
+
+namespace Zion.ADF
 {
     public sealed class ADFWriter : BaseADFWriter
     {
