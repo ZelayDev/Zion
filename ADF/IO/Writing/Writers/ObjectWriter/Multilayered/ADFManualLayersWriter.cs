@@ -7,15 +7,14 @@
         private          bool                IsFirstWriting;
 
 
-        internal ADFManualLayersWriter(ADFWritingContext Context, StreamGroup Target, IADFSerializer<T>[] Serializers,
-            uint                                         FormatId)
+        internal ADFManualLayersWriter(ADFWritingContext Context, StreamGroup Target, IADFSerializer<T>[] Serializers, uint FormatId)
             : base(Context, Target, default)
         {
             var FirstFormat = FormatRegistry[FormatId];
 
-            IsFirstWriting = FirstFormat.IsDeferred;
+            IsFirstWriting   = FirstFormat.IsDeferred;
             this.Serializers = Serializers;
-            this.FormatId = FormatId;
+            this.FormatId    = FormatId;
         }
 
 
@@ -47,8 +46,8 @@
             using var Writer = new ADFRecordObjectWriter(Context, Data);
 
             var FormatRegistry = this.FormatRegistry;
-            var Serializers = this.Serializers;
-            var FormatId = this.FormatId;
+            var Serializers    = this.Serializers;
+            var FormatId       = this.FormatId;
 
             for (var i = 0; i < Serializers.Length; i++)
             {
@@ -71,7 +70,7 @@
         private void WriteToSelf(T Value, uint FormatId, int Index = 0)
         {
             var FormatRegistry = this.FormatRegistry;
-            var Serializers = this.Serializers;
+            var Serializers    = this.Serializers;
 
             for (var i = Index; i < Serializers.Length; i++)
             {

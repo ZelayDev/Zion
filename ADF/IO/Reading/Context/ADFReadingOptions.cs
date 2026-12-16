@@ -1,4 +1,4 @@
-﻿namespace Zion
+﻿namespace Zion.ADF
 {
     public sealed class ADFReadingOptions
     {

@@ -5,24 +5,25 @@ namespace Zion.ADF
     public sealed class ADFWriter : BaseADFWriter
     {
         #region Data
-        public readonly  Stream       BaseStream;
+        private readonly Stream       BaseStream;
         private readonly BinaryWriter Writer;
 
         private int LastPosition;
         #endregion
 
         #region Constructors
-        public ADFWriter(Stream Stream, ADFWritingOptions? Options = null) : base(new ADFWritingContext(Options))
+        public ADFWriter(Stream Stream, ADFWritingOptions? Options = null)
+            : base(new ADFWritingContext(Options))
         {
             Trace.Enter(Stream.GetType(), Options);
-            
+
             if (!Stream.NotNull().CanWrite)
             {
                 throw new InvalidOperationException("Stream can not write");
             }
-            
+
             BaseStream = Stream;
-            Writer = new BinaryWriter(Stream);
+            Writer     = new BinaryWriter(Stream);
         }
         #endregion
 
@@ -30,7 +31,7 @@ namespace Zion.ADF
         public void Flush()
         {
             Trace.Point();
-            
+
             WriteHeader();
             WritePage();
         }
@@ -72,6 +73,7 @@ namespace Zion.ADF
 
             Flush();
             Writer.Write(false);
+            BaseStream.Dispose();
         }
         #endregion
 
@@ -79,7 +81,7 @@ namespace Zion.ADF
         private void WriteHeader()
         {
             Trace.Point();
-            
+
             var Options = this.Options;
 
             if (!Options.WriteHeader || Context.CurrentPage != 0)
@@ -99,7 +101,7 @@ namespace Zion.ADF
         private void WritePage()
         {
             Trace.Point();
-            
+
             Writer.Write(true);
 
             WriteRegistries();

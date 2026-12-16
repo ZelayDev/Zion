@@ -108,6 +108,18 @@ namespace Zion.ADF
                 Strategies.Add(Info.Type, new WriteEntry((uint)i, Strategy));
             }
         }
+        
+        public static void AddTo(Dictionary<Type, ReadEntry> Strategies)
+        {
+            var Primitives = GetPrimitivesInfo();
+            var Strategy   = PrimitivesReadStrategy.Instance;
+
+            for (var i = 0; i < Primitives.Length; i++)
+            {
+                var Info = Primitives[i];
+                Strategies.Add(Info.Type, new ReadEntry((uint)i, Strategy));
+            }
+        }
         #endregion
     }
 }

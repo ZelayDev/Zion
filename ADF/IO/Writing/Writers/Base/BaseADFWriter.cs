@@ -16,7 +16,6 @@ namespace Zion.ADF
         private protected WriteStrategies    WriteStrategies => Context.WriteStrategies;
 
         private protected TypeAssociation      TypeAssociation => Registries.TypeAssociation;
-        private protected ReferenceIdsRegistry References      => Registries.References;
         private protected DataRegistry         DataRegistry    => Registries.DataRegistry;
         private protected StringIdRegistry     StringRegistry  => Registries.StringRegistry;
         private protected FormatRegistry       FormatRegistry  => Registries.FormatRegistry;
@@ -29,10 +28,6 @@ namespace Zion.ADF
         #endregion
 
         #region Constructors
-        internal BaseADFWriter(BaseADFWriter Base) : this(Base.Context) { }
-
-        internal BaseADFWriter(BaseADFWriter Base, StreamGroup Target) : this(Base.Context, Target) { }
-
         internal BaseADFWriter(ADFWritingContext Context) : this(Context, new StreamGroup(Context.Arena.GetStream(64))) { }
 
         internal BaseADFWriter(ADFWritingContext Context, StreamGroup Target)

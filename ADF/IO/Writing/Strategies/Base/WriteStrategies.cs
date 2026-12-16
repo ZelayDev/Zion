@@ -30,7 +30,6 @@
             Strategies.Add(Type, Created);
             return Created;
         }
-
         #endregion
 
         #region Creation

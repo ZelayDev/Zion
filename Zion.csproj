@@ -15,6 +15,11 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Folder Include="ADF\IO\Reading\Readers\BaseADFReader\Collections\" />
+        <Folder Include="ADF\IO\Reading\Readers\BaseADFReader\Context\" />
+        <Folder Include="ADF\IO\Reading\Readers\ObjectReader\" />
+        <Folder Include="ADF\IO\Reading\Strategies\Strategies\Complex\" />
+        <Folder Include="ADF\IO\Reading\Strategies\Strategies\Sequences\" />
         <Folder Include="Extensions\Collections\Linear\"/>
         <Folder Include="Extensions\Collections\Dictionaries\"/>
         <Folder Include="Extensions\Collections\Buffers\"/>
