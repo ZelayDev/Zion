@@ -1,12 +1,10 @@
 namespace Zion.ADF
 {
-    public static class Checksums
+    public static class CRC32Sums
     {
-        private const uint Poly = 0xEDB88320u;
-
         private static readonly uint[] CRC32Table = BuildCRC32Table();
-
-
+        
+        
         public static uint Calculate(StreamGroup Data)
         {
             var Crc = 0xFFFFFFFFu;
@@ -19,6 +17,11 @@ namespace Zion.ADF
             return Crc ^ 0xFFFFFFFFu;
         }
 
+        public static uint Calculate(ArenaStream Data)
+        {
+            return Data.UseSpan(0xFFFFFFFFu, Calculate) ^ 0xFFFFFFFFu;
+        }
+        
         
         private static uint Calculate(ArenaSpan<byte> Span, uint Crc)
         {
@@ -32,6 +35,8 @@ namespace Zion.ADF
 
         private static uint[] BuildCRC32Table()
         {
+            const uint Poly = 0xEDB88320u;
+            
             var Table = new uint[256];
 
             for (uint i = 0; i < 256; i++)

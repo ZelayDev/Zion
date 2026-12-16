@@ -5,8 +5,7 @@ namespace Zion.ADF
     public sealed class ADFWriter : BaseADFWriter
     {
         #region Data
-        private readonly Stream       BaseStream;
-        private readonly BinaryWriter Writer;
+        private readonly Stream BaseStream;
 
         private int LastPosition;
         #endregion
@@ -23,7 +22,6 @@ namespace Zion.ADF
             }
 
             BaseStream = Stream;
-            Writer     = new BinaryWriter(Stream);
         }
         #endregion
 
@@ -32,8 +30,14 @@ namespace Zion.ADF
         {
             Trace.Point();
 
-            WriteHeader();
-            WritePage();
+            var Group = new StreamGroup(Context.Arena.GetStream(0));
+
+            TryWriteHeader();
+            WritePage(Group);
+
+            BaseStream.WriteByte(1);
+            BaseStream.WriteChecksums(Group);
+            BaseStream.Write(Group);
         }
         #endregion
 
@@ -72,51 +76,51 @@ namespace Zion.ADF
             Trace.Point();
 
             Flush();
-            Writer.Write(false);
+            BaseStream.WriteByte(0);
             BaseStream.Dispose();
         }
         #endregion
 
         #region PrivateMethods
-        private void WriteHeader()
+        private void TryWriteHeader()
         {
             Trace.Point();
 
-            var Options = this.Options;
-
-            if (!Options.WriteHeader || Context.CurrentPage != 0)
+            if (Context.CurrentPage == 0)
             {
                 return;
             }
 
+            var Stream = Context.Arena.GetStream(32);
             var Header = new ADFHeader
             {
+                Version     = ADFHeader.LatestVersion,
                 Compression = Options.Compression
-                //Other parameters
             };
 
-            Header.Write(Writer);
+            Header.Write(Stream);
+            Stream.Write(CRC32Sums.Calculate(Stream));
+
+            Stream.CopyTo(BaseStream);
         }
 
-        private void WritePage()
+        private void WritePage(StreamGroup MainGroup)
         {
             Trace.Point();
 
-            Writer.Write(true);
+            WriteRegistries(MainGroup);
 
-            WriteRegistries();
+            var Conclusion = Context.Arena.GetStream(10);
+            Conclusion.Write((ushort)0);
+            Conclusion.Write(TotalLength);
 
-            Writer.Write((ushort)0);
-            Writer.Write(TotalLength);
+            MainGroup.Add(Conclusion);
+            MainGroup.Add(Data);
 
-            Flush(BaseStream);
-
-            Context.Arena.Clear();
-            Context.CurrentPage++;
-            Context.CurrentPosition = 0;
+            Context.NextPage();
         }
 
-        private void WriteRegistries()
+        private void WriteRegistries(StreamGroup MainGroup)
         {
             Trace.Point();
 
@@ -128,12 +132,13 @@ namespace Zion.ADF
 
                 if (Registry.IsChanged)
                 {
-                    Writer.Write(Info.Id);
-
                     var Entry = WriteStrategies.GetEntry<IWritableRegistry>(Context, Registry.GetType());
                     var Group = new StreamGroup(Context.Arena);
 
+                    Group.BaseStream.Write(Info.Id);
                     Entry.Strategy.Write(Context, Group, Registry);
+
+                    MainGroup.Add(Group);
                 }
             }
         }

@@ -26,6 +26,14 @@ namespace Zion.ADF
         }
 
 
+        public void NextPage()
+        {
+            Arena.Clear();
+            CurrentPage++;
+            CurrentPosition = 0;
+        }
+        
+
         private static int GetArenaCapacity(int MinPageSize)
         {
             return MinPageSize + (MinPageSize >> 1);

@@ -4,8 +4,7 @@
     {
         public static readonly ADFWritingOptions Default = new();
 
-        public int  MinPageSize   { get; init; } = 64 * 1024;
-        public bool WriteHeader   { get; init; } = true;
+        public int  MinPageSize   { get; init; } = 2 * 1024;
         public bool Compression   { get; init; } = false;
         public bool CanWriteNull  { get; init; } = true;
     }
