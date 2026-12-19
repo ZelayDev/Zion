@@ -35,6 +35,7 @@
 
         public void WriteData(ADFWritingContext Context, StreamGroup Target, T Value)
         {
+            //TODO!: Всегда записывается новый объект (не проверяются References)
             if (HasFormat)
             {
                 using var Writer = new ADFCheckingObjectWriter(Context, Target, Format);

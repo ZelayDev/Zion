@@ -4,12 +4,12 @@
     {
         public static bool Setup(ADFWritingContext Context, T Value, ref StreamGroup Target)
         {
-            if (WriteStrategyHelper<T>.ResolveWriteTarget(Context, Value, ref Target))
+            if (ResolveWriteTarget(Context, Value, ref Target))
             {
                 return true;
             }
 
-            WriteStrategyHelper<T>.ClarifyIfNotSealed(Context, Target.BaseStream, Value!.GetType());
+            ClarifyIfNotSealed(Context, Target.BaseStream, Value!.GetType());
             return false;
         }
 
@@ -39,9 +39,9 @@
                 return false;
             }
 
-            if(Context.Registries.References.TryGetReference(Value, out var Existing))
+            if (Context.Registries.References.TryGetReference(Value, out var ReferenceId))
             {
-                Base.BaseStream.WriteCompressed(Context, Existing.Id);
+                Base.BaseStream.WriteCompressed(Context, ReferenceId);
                 return true;
             }
 

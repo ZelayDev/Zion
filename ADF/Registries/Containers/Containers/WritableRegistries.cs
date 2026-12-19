@@ -17,11 +17,11 @@ namespace Zion.ADF
 
         public WritableRegistries()
         {
-            References = new ReferenceIdsRegistry();
-            StringRegistry = new StringIdRegistry();
-            FormatRegistry = new FormatRegistry();
+            References      = new ReferenceIdsRegistry();
+            StringRegistry  = new StringIdRegistry();
+            FormatRegistry  = new FormatRegistry();
             TypeAssociation = new TypeAssociation(StringRegistry);
-            DataRegistry = new DataRegistry(StringRegistry);
+            DataRegistry    = new DataRegistry(StringRegistry);
             Registries = new Dictionary<string, WritableRegistryInfo>
             {
                 { "StringRegistry", new WritableRegistryInfo(1, StringRegistry) },
@@ -36,7 +36,7 @@ namespace Zion.ADF
         public bool TryGetRegistry<T>(string Name, out T Registry) where T : IWritableRegistry
         {
             if (Registries.TryGetValue(Name, out var WritableRegistry)
-                && WritableRegistry is T Target)
+                && WritableRegistry is T Target) //TODO
             {
                 Registry = Target;
             }

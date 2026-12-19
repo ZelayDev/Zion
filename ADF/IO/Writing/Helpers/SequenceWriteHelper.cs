@@ -412,11 +412,11 @@ namespace Zion.ADF
             Trace.Point(Collection);
             
             if (Collection is not null
-                && Context.Registries.References.TryGetReference(Collection, out var Reference))
+                && Context.Registries.References.TryGetReference(Collection, out var ReferenceId))
             {
                 Trace.Write("True");
                 
-                Target.BaseStream.WriteCompressed(Context, Reference.Id);
+                Target.BaseStream.WriteCompressed(Context, ReferenceId);
                 return true;
             }
             return false;

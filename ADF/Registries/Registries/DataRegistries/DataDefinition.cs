@@ -4,7 +4,7 @@
     {
         public readonly uint FormatId;
         public readonly uint Page;
-        public readonly long  Position;
+        public readonly long Position;
 
         public DataDefinition(uint FormatId, uint Page, long Position)
         {

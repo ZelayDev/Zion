@@ -7,7 +7,7 @@
         private readonly Dictionary<object, Reference> References; //Optimize: Заменить на слабую ссылку
         private readonly List<Reference>               NewItems;
 
-        private ulong LastId = 2;
+        private uint LastId = 1;
 
         public bool IsChanged => NewItems.Count > 0;
 
@@ -32,17 +32,24 @@
 
             References.Add(Value, Reference);
             NewItems.Add(Reference);
-            LastId += 2;
+            LastId++;
         }
 
-        public bool TryGetReference(object? Value, out Reference Reference)
+        public bool TryGetReference(object? Value, out uint ReferenceId)
         {
             if (Value is null)
             {
-                Reference = Null;
+                ReferenceId = Null.Id;
                 return true;
             }
-            return References.TryGetValue(Value, out Reference);
+            if (References.TryGetValue(Value, out var Reference))
+            {
+                ReferenceId = Reference.Id;
+                return true;
+            }
+
+            ReferenceId = 0u;
+            return false;
         }
     }
 }

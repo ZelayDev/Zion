@@ -1,10 +1,8 @@
-﻿using Zion.Serialization;
-
-namespace Zion.ADF
+﻿namespace Zion.ADF
 {
     public readonly struct ADFHeader
     {
-        public const ulong MagicNumber   = 0x41_44_46_00_0D_0A_1A_0AUL;
+        public const ulong MagicNumber   = 0x0A_1A_0A_0D_00_46_44_41UL;
         public const int   LatestVersion = 0;
 
         public int  Version     { get; init; }

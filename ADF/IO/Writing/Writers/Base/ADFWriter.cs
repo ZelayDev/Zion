@@ -109,7 +109,7 @@ namespace Zion.ADF
             Trace.Point();
 
             WriteRegistries(MainGroup);
-
+            
             var Conclusion = Context.Arena.GetStream(10);
             Conclusion.Write((ushort)0);
             Conclusion.Write(TotalLength);

@@ -12,7 +12,7 @@
         public TypeTree(StringIdRegistry StringRegistry)
         {
             this.StringRegistry = StringRegistry;
-            Data = new(StringIdRegistry.Null);
+            Data                = new Trie<uint, uint>(StringIdRegistry.Null);
         }
 
 

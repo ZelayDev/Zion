@@ -4,9 +4,9 @@ namespace Zion.ADF
     {
         private readonly List<DataFormat>       Formats;
         private readonly List<FormatCorrection> Corrections;
-        private          int                    Writed;
+        private          int                    Written;
 
-        public bool IsChanged => Writed < Formats.Count;
+        public bool IsChanged => Written < Formats.Count;
 
         public int Count => Formats.Count;
 
@@ -23,9 +23,9 @@ namespace Zion.ADF
 
         public void Write(ADFObjectWriter Writer)
         {
-            Writer.Write("Items", Formats, Writed);
+            Writer.Write("Items", Formats, Written);
             Writer.Write("Corrections", Corrections);
-            Writed = Formats.Count;
+            Written = Formats.Count;
             Corrections.Clear();
         }
 
@@ -54,7 +54,7 @@ namespace Zion.ADF
 
             Formats[Index] = Updated;
 
-            if (Index < Writed)
+            if (Index < Written)
             {
                 Corrections.Add(new FormatCorrection(Index, Parameters));
             }
